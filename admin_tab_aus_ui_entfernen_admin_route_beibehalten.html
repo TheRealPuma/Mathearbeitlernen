@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quadratische Funktionen &amp; Gleichungen · Mathe-Lernblatt</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'Times New Roman', 'serif'],
+            sans: ['Plus Jakarta Sans', 'Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Courier New', 'monospace'],
+          },
+          colors: {
+            paper: '#FBF9F5',
+            sheet: '#FFFFFF',
+            ink: '#1E242B',
+            muted: '#57606A',
+            line: '#D6D1C7',
+            navy: '#1F4E78',
+            navyDark: '#163856',
+            accentSoft: '#F3F6FA',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Klassisches Schulblatt- & Heftblatt-Layout auf hellem Papier */
+    body {
+      background-color: #FBF9F5;
+      color: #1E242B;
+      font-family: 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    h1, h2, .editorial-title {
+      font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    }
+
+    .sheet-card {
+      background-color: #FFFFFF;
+      border: 1px solid #D6D1C7;
+      border-radius: 4px;
+    }
+
+    .formula-box {
+      background-color: #F8F9FA;
+      border-left: 3px solid #1F4E78;
+      border-top: 1px solid #E5E7EB;
+      border-right: 1px solid #E5E7EB;
+      border-bottom: 1px solid #E5E7EB;
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+    }
+
+    .note-box {
+      background-color: #F4F7FA;
+      border-left: 3px solid #4A6FA5;
+    }
+
+    .nav-tab {
+      border-bottom: 2px solid transparent;
+      color: #57606A;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: #1E242B;
+      background-color: #F3F6FA;
+    }
+
+    .nav-tab.active {
+      color: #1F4E78;
+      border-bottom-color: #1F4E78;
+      background-color: #F3F6FA;
+      font-weight: 600;
+    }
+
+    .tab-panel {
+      animation: pageFade 0.18s ease-out;
+    }
+
+    @keyframes pageFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Druckansicht mit karierten Rechenfeldern */
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        color: #1E242B !important;
+        font-size: 10.5pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet-card {
+        border: 1px solid #94A3B8 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .print-grid {
+        display: block !important;
+        height: 28mm;
+        border: 1px solid #CBD5E1;
+        background-color: #FFFFFF;
+        background-image:
+          linear-gradient(to right, #E2E8F0 1px, transparent 1px),
+          linear-gradient(to bottom, #E2E8F0 1px, transparent 1px);
+        background-size: 5mm 5mm;
+        margin-top: 8px;
+      }
+      input, select {
+        border: 1px solid #64748B !important;
+        background-color: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Oberer Schulblatt-Kopf & Navigation -->
+  <header class="bg-sheet border-b border-line sticky top-0 z-30 no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 pt-4">
+      <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 pb-3 border-b border-line">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.08em] text-navy font-semibold">
+            Lernmaterial · Quadratische Funktionen &amp; Gleichungen
+          </p>
+          <h1 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight mt-0.5">
+            Vorbereitung auf die Klassenarbeit
+          </h1>
+        </div>
+        <div class="text-xs text-muted flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span><strong>Termin:</strong> Di, 08.12.2026</span>
+          <span><strong>Countdown:</strong> <span id="header-countdown" class="font-mono font-semibold text-ink">7 Tage</span></span>
+          <span><strong>Lernplan:</strong> <span id="header-progress-text" class="font-mono font-semibold text-navy">0%</span></span>
+        </div>
+      </div>
+
+      <!-- Hauptnavigation zwischen den 5 Bereichen -->
+      <nav class="flex flex-wrap gap-1 pt-1" aria-label="Hauptbereiche">
+        <button type="button" onclick="switchTab('plan', { updateUrl: true })" id="tab-btn-plan" class="nav-tab active px-3.5 py-2 text-xs sm:text-sm rounded-t">
+      <!-- Hauptnavigation zwischen den 4 sichtbaren Bereichen -->
+      <nav id="main-nav" class="flex flex-wrap gap-1 pt-1" aria-label="Hauptbereiche">
+        <button type="button" onclick="switchTab('plan', { updateUrl: true })" id="tab-btn-plan" class="nav-tab active px-3.5 py-2 text-xs sm:text-sm rounded-t">
+          7-Tage-Lernplan
+        </button>
+        <button type="button" onclick="switchTab('notes', { updateUrl: true })" id="tab-btn-notes" class="nav-tab px-3.5 py-2 text-xs sm:text-sm rounded-t">
+          Lernzettel (0 Vorwissen)
+        </button>
+        <button type="button" onclick="switchTab('exam', { updateUrl: true })" id="tab-btn-exam" class="nav-tab px-3.5 py-2 text-xs sm:text-sm rounded-t">
+          Probe-Klassenarbeit
+        </button>
+        <button type="button" onclick="switchTab('solutions', { updateUrl: true })" id="tab-btn-solutions" class="nav-tab px-3.5 py-2 text-xs sm:text-sm rounded-t">
+          Musterlösungen
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hauptinhalt auf hellem Papier -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- BEREICH 1: 7-TAGE-LERNPLAN                                -->
+    <!-- ========================================================= -->
+    <section id="panel-plan" class="tab-panel space-y-6">
+      <div class="sheet-card p-5 sm:p-7">
+        <div class="border-b-2 border-navy pb-3 mb-4">
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+            <h2 class="text-xl sm:text-2xl font-bold text-ink">7-Tage-Lernplan bis zur Klassenarbeit</h2>
+            <span class="text-xs font-mono text-muted">01.12.2026 – 07.12.2026</span>
+          </div>
+          <p class="text-sm text-muted mt-1">
+            Geprüfte Themen: Normalparabel, Punktprobe, Verschiebung in x- und y-Richtung, Streckung &amp; Stauchung, Parameter der Scheitelpunktform (Scheitelpunkt), Nullstellen in Scheitelpunktform, Nullstellen in Allgemeiner Form (p-q-Formel) und Sachaufgaben.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs bg-paper border border-line rounded p-3 mb-5">
+          <div><span class="text-muted block">Fach</span><strong class="text-ink">Mathematik</strong></div>
+          <div><span class="text-muted block">Klassenarbeit</span><strong class="text-ink">Di, 08.12.2026</strong></div>
+          <div><span class="text-muted block">Buchübungen</span><strong class="font-mono text-ink">S. 58 Nr. 1–2 · S. 64 Nr. 1–7, 14</strong></div>
+          <div><span class="text-muted block">Probe-Arbeit</span><strong id="exam-score-badge" class="font-mono text-navy">Noch nicht bewertet</strong></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex-1">
+            <div class="flex justify-between text-xs mb-1.5">
+              <span class="font-medium text-ink">Bearbeitete Lerntage</span>
+              <span id="plan-percent-label" class="font-mono font-semibold text-navy">0 / 7 Tage (0%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-paper border border-line rounded-sm overflow-hidden">
+              <div id="plan-progress-bar" class="h-full bg-navy transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <button type="button" onclick="resetAllProgress()" class="text-xs px-3 py-1.5 border border-line rounded bg-paper hover:bg-accentSoft text-muted hover:text-ink transition self-start sm:self-end">
+            Fortschritt zurücksetzen
+          </button>
+        </div>
+      </div>
+
+      <div id="days-grid" class="space-y-4"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BEREICH 2: LERNZETTEL (0 VORWISSEN) & KOORDINATENSYSTEM   -->
+    <!-- ========================================================= -->
+    <section id="panel-notes" class="tab-panel hidden space-y-6">
+      <div class="sheet-card p-5 sm:p-7">
+        <div class="border-b-2 border-navy pb-3 mb-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink">Lernzettel: Quadratische Funktionen von Grund auf</h2>
+          <p class="text-sm text-muted mt-1">
+            Alle acht Prüfungsthemen verständlich erklärt – mit Merksätzen, Rechenschritten und Beispielen.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <a href="#topic-1" class="px-2.5 py-1 border border-line rounded bg-paper hover:bg-accentSoft text-ink">1. Normalparabel</a>
+          <a href="#topic-2" class="px-2.5 py-1 border border-line rounded bg-paper hover:bg-accentSoft text-ink">2. Punktprobe</a>
+          <a href="#topic-3" class="px-2.5 py-1 border border-line rounded bg-paper hover:bg-accentSoft text-ink">3. Verschiebung (x &amp; y)</a>
+          <a href="#topic-4" class="px-2.5 py-1 border border-line rounded bg-paper hover:bg-accentSoft text-ink">4. Streckung &amp; Stauchung</a>
+          <a href="#topic-5" class="px-2.5 py-1 border border-line rounded bg-paper hover:bg-accentSoft text-ink">5. Scheitelpunktform</a>
+          <a href="#topic-6" class="px-2.5 py-1 border border-line rounded bg-paper hover:bg-accentSoft text-ink">6. Nullstellen (SPF)</a>
+          <a href="#topic-7" class="px-2.5 py-1 border border-line rounded bg-paper hover:bg-accentSoft text-ink">7. p-q-Formel</a>
+          <a href="#topic-8" class="px-2.5 py-1 border border-line rounded bg-paper hover:bg-accentSoft text-ink">8. Sachaufgaben</a>
+        </div>
+      </div>
+
+      <!-- Schlichtes Koordinatensystem / Parabel-Plotter -->
+      <div class="sheet-card p-5 sm:p-7">
+        <h3 class="editorial-title text-lg font-bold text-ink border-b border-line pb-2 mb-4">
+          Anschauung: Einfluss der Parameter a, d und e im Koordinatensystem
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-5">
+            <div class="border border-line bg-white rounded-sm p-2">
+              <canvas id="parabolaCanvas" class="w-full aspect-square block"></canvas>
+            </div>
+            <p class="text-[11px] text-muted mt-1.5 font-mono">
+              Gestrichelt grau: y = x² · Durchgezogen blau: f(x) = a(x − d)² + e
+            </p>
+          </div>
+
+          <div class="md:col-span-7 space-y-4">
+            <div class="formula-box p-3 rounded-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <span id="sim-equation" class="text-sm sm:text-base font-bold text-ink">f(x) = 1 · (x − 0)² + 0</span>
+              <button type="button" onclick="resetSimulator()" class="text-xs font-sans px-2.5 py-1 border border-line rounded bg-white hover:bg-accentSoft text-ink self-start sm:self-auto">
+                Auf y = x² setzen
+              </button>
+            </div>
+
+            <div class="space-y-3 text-xs sm:text-sm">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label for="slider-a" class="font-medium text-ink">Streckfaktor <strong>a</strong> (Öffnung &amp; Breite)</label>
+                  <span id="val-a" class="font-mono font-semibold text-navy">1</span>
+                </div>
+                <input type="range" id="slider-a" min="-3" max="3" step="0.25" value="1" class="w-full accent-[#1F4E78]" oninput="updateSimulator()" />
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label for="slider-d" class="font-medium text-ink">Verschiebung <strong>d</strong> (x-Richtung: links / rechts)</label>
+                  <span id="val-d" class="font-mono font-semibold text-navy">0</span>
+                </div>
+                <input type="range" id="slider-d" min="-5" max="5" step="0.5" value="0" class="w-full accent-[#1F4E78]" oninput="updateSimulator()" />
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label for="slider-e" class="font-medium text-ink">Verschiebung <strong>e</strong> (y-Richtung: hoch / runter)</label>
+                  <span id="val-e" class="font-mono font-semibold text-navy">0</span>
+                </div>
+                <input type="range" id="slider-e" min="-5" max="5" step="0.5" value="0" class="w-full accent-[#1F4E78]" oninput="updateSimulator()" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs pt-1">
+              <div class="p-3 border border-line rounded-sm bg-paper">
+                <span class="text-muted block">Scheitelpunkt</span>
+                <strong id="sim-vertex" class="font-mono text-sm text-ink">S(0 | 0)</strong>
+              </div>
+              <div class="p-3 border border-line rounded-sm bg-paper">
+                <span class="text-muted block">Form &amp; Öffnung</span>
+                <strong id="sim-shape" class="text-ink">Normalparabel, oben</strong>
+              </div>
+              <div class="p-3 border border-line rounded-sm bg-paper">
+                <span class="text-muted block">Nullstellen</span>
+                <strong id="sim-zeros" class="font-mono text-navy">x = 0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alle 8 Themen im Detail -->
+      <div class="space-y-5">
+        <article id="topic-1" class="sheet-card p-5 sm:p-7 space-y-3 scroll-mt-24">
+          <div class="flex items-baseline justify-between border-b border-line pb-2">
+            <h3 class="editorial-title text-lg font-bold text-ink">1. Normalparabel</h3>
+            <span class="font-mono text-xs text-muted">y = x²</span>
+          </div>
+          <p class="text-sm text-ink">
+            Bei der Normalparabel wird jeder x-Wert mit sich selbst multipliziert (<span class="font-mono">y = x · x = x²</span>). Der Graph ist symmetrisch zur y-Achse und hat seinen Scheitelpunkt bei <span class="font-mono">S(0 | 0)</span>.
+          </p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-center border-collapse border border-line font-mono">
+              <thead>
+                <tr class="bg-paper text-ink">
+                  <th class="p-2 border border-line">x</th>
+                  <th class="p-2 border border-line">−3</th>
+                  <th class="p-2 border border-line">−2</th>
+                  <th class="p-2 border border-line">−1</th>
+                  <th class="p-2 border border-line">0</th>
+                  <th class="p-2 border border-line">1</th>
+                  <th class="p-2 border border-line">2</th>
+                  <th class="p-2 border border-line">3</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="p-2 border border-line font-semibold bg-paper">y = x²</td>
+                  <td class="p-2 border border-line">9</td>
+                  <td class="p-2 border border-line">4</td>
+                  <td class="p-2 border border-line">1</td>
+                  <td class="p-2 border border-line">0</td>
+                  <td class="p-2 border border-line">1</td>
+                  <td class="p-2 border border-line">4</td>
+                  <td class="p-2 border border-line">9</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-box p-3 text-xs sm:text-sm text-ink rounded-sm">
+            <strong>Merksatz:</strong> Weil <span class="font-mono">(−a)² = (+a)² = a²</span> ist, gibt es zu jedem positiven y-Wert (z. B. <span class="font-mono">y = 12,25</span>) zwei passende x-Werte: <span class="font-mono">x₁ = 3,5</span> und <span class="font-mono">x₂ = −3,5</span>.
+          </div>
+        </article>
+
+        <article id="topic-2" class="sheet-card p-5 sm:p-7 space-y-3 scroll-mt-24">
+          <div class="flex items-baseline justify-between border-b border-line pb-2">
+            <h3 class="editorial-title text-lg font-bold text-ink">2. Punktprobe</h3>
+            <span class="font-mono text-xs text-muted">P(x | y) einsetzen</span>
+          </div>
+          <p class="text-sm text-ink">
+            Setze den x-Wert des Punktes in die Funktionsgleichung ein. Stimmt das berechnete y mit dem y-Wert des Punktes überein, liegt der Punkt auf der Parabel.
+          </p>
+          <div class="formula-box p-3.5 rounded-sm text-xs sm:text-sm space-y-1.5">
+            <div><strong>Beispiel 1:</strong> <span class="font-mono">A(−4 | 16)</span> in <span class="font-mono">y = x²</span> → <span class="font-mono">(−4)² = 16</span> → <strong>16 = 16 (A liegt darauf).</strong></div>
+            <div><strong>Beispiel 2:</strong> <span class="font-mono">B(1,5 | 2,5)</span> in <span class="font-mono">y = x²</span> → <span class="font-mono">(1,5)² = 2,25</span> → <strong>2,25 ≠ 2,5 (B liegt nicht darauf).</strong></div>
+          </div>
+        </article>
+
+        <article id="topic-3" class="sheet-card p-5 sm:p-7 space-y-3 scroll-mt-24">
+          <div class="flex items-baseline justify-between border-b border-line pb-2">
+            <h3 class="editorial-title text-lg font-bold text-ink">3. Verschiebung der Parabel in x- und y-Richtung</h3>
+            <span class="font-mono text-xs text-muted">y = (x − d)² + e</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse border border-line">
+              <thead>
+                <tr class="bg-paper text-ink text-left">
+                  <th class="p-2.5 border border-line">Verschiebung</th>
+                  <th class="p-2.5 border border-line">Form</th>
+                  <th class="p-2.5 border border-line">Wirkung auf die Normalparabel</th>
+                  <th class="p-2.5 border border-line">Beispiele</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="p-2.5 border border-line font-semibold">In y-Richtung</td>
+                  <td class="p-2.5 border border-line font-mono">y = x² + e</td>
+                  <td class="p-2.5 border border-line"><strong>+ e:</strong> nach oben · <strong>− e:</strong> nach unten</td>
+                  <td class="p-2.5 border border-line font-mono">x² + 4 (4 hoch)<br />x² − 5 (5 runter)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 border border-line font-semibold">In x-Richtung</td>
+                  <td class="p-2.5 border border-line font-mono">y = (x − d)²</td>
+                  <td class="p-2.5 border border-line">Vorzeichen in der Klammer wirkt umgekehrt:<br /><strong>(x − 3)²:</strong> nach rechts · <strong>(x + 2)²:</strong> nach links</td>
+                  <td class="p-2.5 border border-line font-mono">(x − 3)² (3 rechts)<br />(x + 2)² (2 links)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article id="topic-4" class="sheet-card p-5 sm:p-7 space-y-3 scroll-mt-24">
+          <div class="flex items-baseline justify-between border-b border-line pb-2">
+            <h3 class="editorial-title text-lg font-bold text-ink">4. Streckung und Stauchung der Parabel</h3>
+            <span class="font-mono text-xs text-muted">y = a · x²</span>
+          </div>
+          <ul class="list-disc list-inside text-xs sm:text-sm space-y-1.5 text-ink">
+            <li><strong>a &gt; 0:</strong> Parabel ist nach <strong>oben</strong> geöffnet (z. B. <span class="font-mono">y = 2x²</span>).</li>
+            <li><strong>a &lt; 0:</strong> Parabel ist nach <strong>unten</strong> geöffnet (z. B. <span class="font-mono">y = −4x²</span>).</li>
+            <li><strong>|a| &gt; 1:</strong> Parabel ist <strong>gestaucht (schmaler)</strong> als die Normalparabel (z. B. <span class="font-mono">y = −3x²</span>).</li>
+            <li><strong>0 &lt; |a| &lt; 1:</strong> Parabel ist <strong>gestreckt (breiter)</strong> als die Normalparabel (z. B. <span class="font-mono">y = −0,25x²</span>).</li>
+          </ul>
+        </article>
+
+        <article id="topic-5" class="sheet-card p-5 sm:p-7 space-y-3 scroll-mt-24">
+          <div class="flex items-baseline justify-between border-b border-line pb-2">
+            <h3 class="editorial-title text-lg font-bold text-ink">5. Parameter der Scheitelpunktform &amp; Scheitelpunkt</h3>
+            <span class="font-mono text-xs text-muted">S(d | e)</span>
+          </div>
+          <div class="formula-box p-3 rounded-sm text-sm font-semibold">
+            y = a · (x − d)² + e &nbsp;&nbsp;&nbsp;⇒&nbsp;&nbsp;&nbsp; Scheitelpunkt S(d | e)
+          </div>
+          <p class="text-sm text-ink">
+            Aus der Scheitelpunktform lässt sich der Scheitelpunkt <span class="font-mono">S(d | e)</span> direkt ablesen: Bei <span class="font-mono">d</span> in der Klammer wird das Vorzeichen umgekehrt, bei <span class="font-mono">e</span> hinten bleibt es erhalten.
+          </p>
+          <div class="note-box p-3 text-xs sm:text-sm rounded-sm">
+            <strong>Beispiel:</strong> Bei <span class="font-mono">y = −0,25(x − 3)² + 4</span> gilt: nach unten geöffnet, breiter (<span class="font-mono">|a| = 0,25 &lt; 1</span>), Scheitelpunkt <span class="font-mono font-semibold">S(3 | 4)</span>. Bei <span class="font-mono">y = (x + 5)² − 1</span> lautet der Scheitelpunkt <span class="font-mono font-semibold">S(−5 | −1)</span>.
+          </div>
+        </article>
+
+        <article id="topic-6" class="sheet-card p-5 sm:p-7 space-y-3 scroll-mt-24">
+          <div class="flex items-baseline justify-between border-b border-line pb-2">
+            <h3 class="editorial-title text-lg font-bold text-ink">6. Nullstellen bestimmen in der Scheitelpunktform</h3>
+            <span class="font-mono text-xs text-muted">y = 0 setzen</span>
+          </div>
+          <p class="text-sm text-ink">
+            Nullstellen sind die x-Werte, an denen <span class="font-mono">y = 0</span> ist. Man löst durch Rückwärtsrechnen nach <span class="font-mono">x</span> auf:
+          </p>
+          <div class="formula-box p-3.5 rounded-sm text-xs sm:text-sm space-y-1">
+            <div><strong>Beispiel:</strong> <span class="font-mono">0,5(x − 3)² − 2 = 0</span></div>
+            <div class="font-mono">0,5(x − 3)² = 2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| : 0,5</div>
+            <div class="font-mono">(x − 3)² = 4 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| √ (zwei Lösungen: + und −!)</div>
+            <div class="font-mono">x − 3 = 2 &nbsp;oder&nbsp; x − 3 = −2 &nbsp;&nbsp;| + 3</div>
+            <div class="font-mono font-semibold">⇒ x₁ = 5 &nbsp;und&nbsp; x₂ = 1</div>
+          </div>
+          <p class="text-xs sm:text-sm text-muted">
+            Ergibt sich nach dem Teilen durch <span class="font-mono">a</span> eine negative Zahl (z. B. <span class="font-mono">(x + 4)² = −5</span>), gibt es <strong>keine Nullstellen</strong>, da aus einer negativen Zahl keine reelle Wurzel gezogen werden kann.
+          </p>
+        </article>
+
+        <article id="topic-7" class="sheet-card p-5 sm:p-7 space-y-3 scroll-mt-24">
+          <div class="flex items-baseline justify-between border-b border-line pb-2">
+            <h3 class="editorial-title text-lg font-bold text-ink">7. Nullstellen in der Allgemeinen Form (p-q-Formel)</h3>
+            <span class="font-mono text-xs text-muted">x² + px + q = 0</span>
+          </div>
+          <div class="formula-box p-3 rounded-sm text-sm font-semibold">
+            x₁,₂ = −(p / 2) ± √( (p / 2)² − q )
+          </div>
+          <p class="text-sm text-ink">
+            Steht die Gleichung in der Form <span class="font-mono">x² + px + q = 0</span>, liest du <span class="font-mono">p</span> (Zahl vor <span class="font-mono">x</span>) und <span class="font-mono">q</span> (Zahl ohne <span class="font-mono">x</span>) jeweils mit Vorzeichen ab und setzt in die p-q-Formel ein.
+          </p>
+          <div class="formula-box p-3.5 rounded-sm text-xs sm:text-sm space-y-1 font-mono">
+            <div class="font-sans"><strong>Beispiel:</strong> <span class="font-mono">x² + 10x + 21 = 0</span> → <span class="font-mono">p = 10</span>, <span class="font-mono">q = 21</span></div>
+            <div>x₁,₂ = −5 ± √(5² − 21) = −5 ± √4 = −5 ± 2</div>
+            <div class="font-semibold">⇒ x₁ = −5 + 2 = −3 &nbsp;und&nbsp; x₂ = −5 − 2 = −7</div>
+          </div>
+        </article>
+
+        <article id="topic-8" class="sheet-card p-5 sm:p-7 space-y-3 scroll-mt-24">
+          <div class="flex items-baseline justify-between border-b border-line pb-2">
+            <h3 class="editorial-title text-lg font-bold text-ink">8. Sachaufgaben</h3>
+            <span class="font-mono text-xs text-muted">Flächen &amp; Gleichungen</span>
+          </div>
+          <ol class="list-decimal list-inside text-xs sm:text-sm space-y-1.5 text-ink">
+            <li>Gesuchte Größe (z. B. Breite) als <span class="font-mono">x</span> festlegen und die zweite Seite mit <span class="font-mono">x</span> ausdrücken (z. B. <span class="font-mono">x + 3</span>).</li>
+            <li>Flächeninhalt als Gleichung aufstellen (Rechteck: <span class="font-mono">x · (x + 3) = 28</span>).</li>
+            <li>Klammern ausmultiplizieren, auf <span class="font-mono">… = 0</span> umformen (<span class="font-mono">x² + 3x − 28 = 0</span>) und mit der p-q-Formel lösen.</li>
+            <li>Negative Ergebnisse für Längen im Sachzusammenhang verwerfen und einen Antwortsatz mit Einheit schreiben.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BEREICH 3: PROBE-KLASSENARBEIT                            -->
+    <!-- ========================================================= -->
+    <section id="panel-exam" class="tab-panel hidden space-y-6">
+      <div class="sheet-card p-5 sm:p-7">
+        <div class="border-b-2 border-navy pb-3 mb-4 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-ink">Probe-Klassenarbeit: Quadratische Funktionen &amp; Gleichungen</h2>
+            <p class="text-xs sm:text-sm text-muted mt-0.5">Bearbeitungszeit: ca. 45 Minuten · Gesamtpunktzahl: 36 Punkte</p>
+          </div>
+          <div class="flex items-center gap-2 no-print">
+            <div class="border border-line bg-paper rounded-sm px-3 py-1.5 flex items-center gap-2 text-xs">
+              <span class="text-muted">Timer:</span>
+              <span id="exam-timer-display" class="font-mono font-bold text-sm text-ink">45:00</span>
+              <button type="button" onclick="toggleTimer()" id="timer-toggle-btn" class="px-2 py-0.5 bg-navy text-white rounded-sm font-medium hover:bg-navyDark">
+                Start
+              </button>
+              <button type="button" onclick="resetTimer()" class="px-2 py-0.5 border border-line bg-white text-ink rounded-sm hover:bg-accentSoft" title="Zurücksetzen">
+                ↺
+              </button>
+            </div>
+            <button type="button" onclick="window.print()" class="px-3 py-1.5 border border-line bg-paper hover:bg-accentSoft text-ink rounded-sm text-xs font-medium">
+              Drucken / PDF
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs border border-line bg-paper p-3 rounded-sm">
+          <div>
+            <label for="exam-student-name" class="block text-muted mb-1">Name / Kürzel (für Übermittlung)</label>
+            <input type="text" id="exam-student-name" placeholder="z. B. M.S. oder Max" class="w-full bg-white border border-line rounded-sm px-2.5 py-1 text-ink text-xs" />
+          </div>
+          <div>
+            <span class="block text-muted mb-1">Datum &amp; Zeit</span>
+            <span class="font-mono font-semibold text-ink block py-1">08.12.2026 · 45 Min.</span>
+          </div>
+          <div>
+            <span class="block text-muted mb-1">Punkte</span>
+            <span class="font-mono font-semibold text-ink block py-1">____ / 36 P.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ergebnis-Banner nach Auswertung -->
+      <div id="exam-result-banner" class="hidden sheet-card p-5 border-2 border-navy bg-accentSoft no-print">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-wider font-semibold text-navy">Auswertung</p>
+            <h3 id="result-headline" class="editorial-title text-xl font-bold text-ink">Ergebnis: 0 / 36 Punkte</h3>
+            <p id="result-subtext" class="text-xs sm:text-sm text-muted mt-0.5">
+              Vergleiche deine Rechenwege im Reiter „Musterlösungen“.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="px-4 py-2 bg-white border border-line rounded-sm text-center">
+              <span class="text-[11px] text-muted block">Notentendenz</span>
+              <span id="result-grade" class="font-mono text-2xl font-bold text-navy">–</span>
+            </div>
+            <button type="button" onclick="submitExamResult()" id="submit-result-btn" class="px-4 py-2.5 bg-navy hover:bg-navyDark text-white text-xs font-semibold rounded-sm">
+              Ergebnis an Admin senden
+            </button>
+            <button type="button" onclick="switchTab('solutions', { updateUrl: true })" class="px-3.5 py-2.5 border border-line bg-white hover:bg-accentSoft text-ink text-xs font-semibold rounded-sm">
+              Musterlösungen
+            </button>
+          </div>
+        </div>
+        <p id="submission-status-msg" class="text-xs text-navy font-medium mt-3 hidden"></p>
+      </div>
+
+      <form id="exam-form" onsubmit="event.preventDefault(); gradeExam();" class="space-y-5">
+
+        <!-- Aufgabe 1 -->
+        <div class="sheet-card p-5 sm:p-7 space-y-4">
+          <div class="flex justify-between items-baseline border-b border-line pb-2">
+            <h3 class="editorial-title text-lg font-bold text-ink">Aufgabe 1: Normalparabel &amp; Punktprobe</h3>
+            <span class="font-mono text-xs text-muted">(6 Punkte)</span>
+          </div>
+
+          <div class="space-y-2 text-sm">
+            <p><strong>a)</strong> Prüfe rechnerisch, ob die Punkte <span class="font-mono">A(−4 | 16)</span> und <span class="font-mono">B(1,5 | 2,5)</span> auf der Normalparabel <span class="font-mono">y = x²</span> liegen. <span class="text-xs text-muted">(3 P.)</span></p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 no-print">
+              <label class="p-2.5 border border-line rounded-sm bg-paper flex items-center justify-between gap-2 text-xs">
+                <span>Punkt <strong class="font-mono">A(−4 | 16)</strong>:</span>
+                <select id="q1a_1" class="bg-white border border-line rounded-sm px-2.5 py-1 text-ink">
+                  <option value="">Auswählen...</option>
+                  <option value="ja">Liegt auf der Parabel</option>
+                  <option value="nein">Liegt nicht darauf</option>
+                </select>
+              </label>
+              <label class="p-2.5 border border-line rounded-sm bg-paper flex items-center justify-between gap-2 text-xs">
+                <span>Punkt <strong class="font-mono">B(1,5 | 2,5)</strong>:</span>
+                <select id="q1a_2" class="bg-white border border-line rounded-sm px-2.5 py-1 text-ink">
+                  <option value="">Auswählen...</option>
+                  <option value="ja">Liegt auf der Parabel</option>
+                  <option value="nein">Liegt nicht darauf</option>
+                </select>
+              </label>
+            </div>
+            <div id="fb-q1a" class="text-xs"></div>
+            <div class="hidden print-grid"></div>
+          </div>
+
+          <div class="space-y-2 text-sm pt-2">
+            <p><strong>b)</strong> Bestimme die fehlende Koordinate auf der Normalparabel <span class="font-mono">y = x²</span> (gib bei zwei Lösungen beide an). <span class="text-xs text-muted">(3 P.)</span></p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 no-print">
+              <label class="p-2.5 border border-line rounded-sm bg-paper text-xs space-y-1">
+                <span class="block font-mono">C(2,3 | ?) → y =</span>
+                <input type="text" id="q1b_c" placeholder="z. B. 5,29" class="w-full bg-white border border-line rounded-sm px-2.5 py-1 font-mono text-ink" />
+              </label>
+              <label class="p-2.5 border border-line rounded-sm bg-paper text-xs space-y-1">
+                <span class="block font-mono">D(? | 12,25) → x₁ =</span>
+                <input type="text" id="q1b_d1" placeholder="1. Wert" class="w-full bg-white border border-line rounded-sm px-2.5 py-1 font-mono text-ink" />
+              </label>
+              <label class="p-2.5 border border-line rounded-sm bg-paper text-xs space-y-1">
+                <span class="block font-mono">D(? | 12,25) → x₂ =</span>
+                <input type="text" id="q1b_d2" placeholder="2. Wert" class="w-full bg-white border border-line rounded-sm px-2.5 py-1 font-mono text-ink" />
+              </label>
+            </div>
+            <div id="fb-q1b" class="text-xs"></div>
+            <div class="hidden print-grid"></div>
+          </div>
+        </div>
+
+        <!-- Aufgabe 2 -->
+        <div class="sheet-card p-5 sm:p-7 space-y-4">
+          <div class="flex justify-between items-baseline border-b border-line pb-2">
+            <h3 class="editorial-title text-lg font-bold text-ink">Aufgabe 2: Eigenschaften &amp; Form der Parabel</h3>
+            <span class="font-mono text-xs text-muted">(7 Punkte)</span>
+          </div>
+
+          <div class="space-y-2 text-sm">
+            <p><strong>a)</strong> Beschreibe den Graphen von <span class="font-mono font-semibold">f(x) = −0,25(x − 3)² + 4</span> ohne Zeichnung (Öffnung, Form, Scheitelpunkt). <span class="text-xs text-muted">(4 P.)</span></p>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-1 no-print">
+              <label class="p-2.5 border border-line rounded-sm bg-paper text-xs space-y-1">
+                <span class="block text-muted">Öffnung:</span>
+                <select id="q2a_open" class="w-full bg-white border border-line rounded-sm px-2 py-1 text-ink">
+                  <option value="">Auswählen...</option>
+                  <option value="oben">nach oben geöffnet</option>
+                  <option value="unten">nach unten geöffnet</option>
+                </select>
+              </label>
+              <label class="p-2.5 border border-line rounded-sm bg-paper text-xs space-y-1">
+                <span class="block text-muted">Form:</span>
+                <select id="q2a_form" class="w-full bg-white border border-line rounded-sm px-2 py-1 text-ink">
+                  <option value="">Auswählen...</option>
+                  <option value="breiter">gestreckt / breiter</option>
+                  <option value="schmaler">gestaucht / schmaler</option>
+                </select>
+              </label>
+              <label class="p-2.5 border border-line rounded-sm bg-paper text-xs space-y-1">
+                <span class="block text-muted">Scheitelpunkt x:</span>
+                <input type="text" id="q2a_sx" placeholder="x" class="w-full bg-white border border-line rounded-sm px-2 py-1 font-mono text-ink" />
+              </label>
+              <label class="p-2.5 border border-line rounded-sm bg-paper text-xs space-y-1">
+                <span class="block text-muted">Scheitelpunkt y:</span>
+                <input type="text" id="q2a_sy" placeholder="y" class="w-full bg-white border border-line rounded-sm px-2 py-1 font-mono text-ink" />
+              </label>
+            </div>
+            <div id="fb-q2a" class="text-xs"></div>
+            <div class="hidden print-grid"></div>
+          </div>
+
+          <div class="space-y-2 text-sm pt-2">
+            <p><strong>b)</strong> Gib jeweils den Scheitelpunkt <span class="font-mono">S(x | y)</span> an: <span class="text-xs text-muted">(3 P.)</span></p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 no-print">
+              <div class="p-2.5 border border-line rounded-sm bg-paper text-xs space-y-1.5">
+                <span class="font-mono block">1) y = (x + 5)² − 1</span>
+                <div class="flex items-center gap-1 font-mono">
+                  <span>S(</span>
+                  <input type="text" id="q2b_1x" placeholder="x" class="w-14 bg-white border border-line rounded-sm px-1.5 py-0.5 text-center text-ink" />
+                  <span>|</span>
+                  <input type="text" id="q2b_1y" placeholder="y" class="w-14 bg-white border border-line rounded-sm px-1.5 py-0.5 text-center text-ink" />
+                  <span>)</span>
+                </div>
+              </div>
+              <div class="p-2.5 border border-line rounded-sm bg-paper text-xs space-y-1.5">
+                <span class="font-mono block">2) y = 2(x − 1,5)² + 3</span>
+                <div class="flex items-center gap-1 font-mono">
+                  <span>S(</span>
+                  <input type="text" id="q2b_2x" placeholder="x" class="w-14 bg-white border border-line rounded-sm px-1.5 py-0.5 text-center text-ink" />
+                  <span>|</span>
+                  <input type="text" id="q2b_2y" placeholder="y" class="w-14 bg-white border border-line rounded-sm px-1.5 py-0.5 text-center text-ink" />
+                  <span>)</span>
+                </div>
+              </div>
+              <div class="p-2.5 border border-line rounded-sm bg-paper text-xs space-y-1.5">
+                <span class="font-mono block">3) y = −4x² − 7</span>
+                <div class="flex items-center gap-1 font-mono">
+                  <span>S(</span>
+                  <input type="text" id="q2b_3x" placeholder="x" class="w-14 bg-white border border-line rounded-sm px-1.5 py-0.5 text-center text-ink" />
+                  <span>|</span>
+                  <input type="text" id="q2b_3y" placeholder="y" class="w-14 bg-white border border-line rounded-sm px-1.5 py-0.5 text-center text-ink" />
+                  <span>)</span>
+                </div>
+              </div>
+            </div>
+            <div id="fb-q2b" class="text-xs"></div>
+            <div class="hidden print-grid"></div>
+          </div>
+        </div>
+
+        <!-- Aufgabe 3 -->
+        <div class="sheet-card p-5 sm:p-7 space-y-4">
+          <div class="flex justify-between items-baseline border-b border-line pb-2">
+            <h3 class="editorial-title text-lg font-bold text-ink">Aufgabe 3: Funktionsgleichung aufstellen &amp; Punktprobe</h3>
+            <span class="font-mono text-xs text-muted">(6 Punkte)</span>
+          </div>
+
+          <div class="space-y-2 text-sm">
+            <p><strong>a)</strong> Stelle die Scheitelpunktform auf: <span class="text-xs text-muted">(3 P.)</span></p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 no-print">
+              <label class="p-2.5 border border-line rounded-sm bg-paper text-xs space-y-1">
+                <span class="block">1) Verschobene Normalparabel mit <span class="font-mono">S(2,5 | −6)</span>:</span>
+                <input type="text" id="q3a_1" placeholder="y = (x - 2,5)² - 6" class="w-full bg-white border border-line rounded-sm px-2.5 py-1 font-mono text-ink" />
+              </label>
+              <label class="p-2.5 border border-line rounded-sm bg-paper text-xs space-y-1">
+                <span class="block">2) Parabel mit <span class="font-mono">S(−3 | 1)</span> und <span class="font-mono">a = 0,5</span>:</span>
+                <input type="text" id="q3a_2" placeholder="y = 0,5(x + 3)² + 1" class="w-full bg-white border border-line rounded-sm px-2.5 py-1 font-mono text-ink" />
+              </label>
+            </div>
+            <div id="fb-q3a" class="text-xs"></div>
+            <div class="hidden print-grid"></div>
+          </div>
+
+          <div class="space-y-2 text-sm pt-2">
+            <p><strong>b)</strong> Liegt der Punkt <span class="font-mono">P(3 | 5)</span> auf dem Graphen zu <span class="font-mono">y = 2(x − 2)² + 3</span>? <span class="text-xs text-muted">(3 P.)</span></p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 no-print">
+              <label class="p-2.5 border border-line rounded-sm bg-paper text-xs flex items-center justify-between gap-2">
+                <span>Berechneter y-Wert:</span>
+                <input type="text" id="q3b_y" placeholder="y = ?" class="w-24 bg-white border border-line rounded-sm px-2 py-1 font-mono text-center text-ink" />
+              </label>
+              <label class="p-2.5 border border-line rounded-sm bg-paper text-xs flex items-center justify-between gap-2">
+                <span>Ergebnis:</span>
+                <select id="q3b_res" class="bg-white border border-line rounded-sm px-2.5 py-1 text-ink">
+                  <option value="">Auswählen...</option>
+                  <option value="ja">Ja, P liegt darauf</option>
+                  <option value="nein">Nein, P liegt nicht darauf</option>
+                </select>
+              </label>
+            </div>
+            <div id="fb-q3b" class="text-xs"></div>
+            <div class="hidden print-grid"></div>
+          </div>
+        </div>
+
+        <!-- Aufgabe 4 -->
+        <div class="sheet-card p-5 sm:p-7 space-y-4">
+          <div class="flex justify-between items-baseline border-b border-line pb-2">
+            <h3 class="editorial-title text-lg font-bold text-ink">Aufgabe 4: Nullstellen in der Scheitelpunktform</h3>
+            <span class="font-mono text-xs text-muted">(6 Punkte)</span>
+          </div>
+          <p class="text-sm">Berechne die Nullstellen (falls keine existieren, wähle „Keine Nullstellen“). <span class="text-xs text-muted">(je 2 P.)</span></p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs no-print">
+            <div class="p-3 border border-line rounded-sm bg-paper space-y-2">
+              <span class="font-mono font-semibold block">a) f(x) = (x + 2)² − 16</span>
+              <div class="flex gap-2">
+                <input type="text" id="q4a_1" placeholder="x₁" class="w-1/2 bg-white border border-line rounded-sm px-2 py-1 font-mono text-ink" />
+                <input type="text" id="q4a_2" placeholder="x₂" class="w-1/2 bg-white border border-line rounded-sm px-2 py-1 font-mono text-ink" />
+              </div>
+            </div>
+            <div class="p-3 border border-line rounded-sm bg-paper space-y-2">
+              <span class="font-mono font-semibold block">b) g(x) = 0,5(x − 3)² − 2</span>
+              <div class="flex gap-2">
+                <input type="text" id="q4b_1" placeholder="x₁" class="w-1/2 bg-white border border-line rounded-sm px-2 py-1 font-mono text-ink" />
+                <input type="text" id="q4b_2" placeholder="x₂" class="w-1/2 bg-white border border-line rounded-sm px-2 py-1 font-mono text-ink" />
+              </div>
+            </div>
+            <div class="p-3 border border-line rounded-sm bg-paper space-y-2">
+              <span class="font-mono font-semibold block">c) h(x) = 2(x + 4)² + 10</span>
+              <select id="q4c" class="w-full bg-white border border-line rounded-sm px-2 py-1 text-ink">
+                <option value="">Auswählen...</option>
+                <option value="keine">Keine Nullstellen</option>
+                <option value="eine">Eine Nullstelle</option>
+                <option value="zwei">Zwei Nullstellen</option>
+              </select>
+            </div>
+          </div>
+          <div id="fb-q4" class="text-xs"></div>
+          <div class="hidden print-grid"></div>
+        </div>
+
+        <!-- Aufgabe 5 -->
+        <div class="sheet-card p-5 sm:p-7 space-y-4">
+          <div class="flex justify-between items-baseline border-b border-line pb-2">
+            <h3 class="editorial-title text-lg font-bold text-ink">Aufgabe 5: Nullstellen mit der p-q-Formel</h3>
+            <span class="font-mono text-xs text-muted">(6 Punkte)</span>
+          </div>
+          <p class="text-sm">Bestimme jeweils <span class="font-mono">p</span> und <span class="font-mono">q</span> und berechne <span class="font-mono">x₁</span> und <span class="font-mono">x₂</span>. <span class="text-xs text-muted">(je 3 P.)</span></p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs no-print">
+            <div class="p-3.5 border border-line rounded-sm bg-paper space-y-2">
+              <span class="font-mono font-semibold block">a) x² + 10x + 21 = 0</span>
+              <div class="grid grid-cols-4 gap-2">
+                <input type="text" id="q5a_p" placeholder="p" class="bg-white border border-line rounded-sm px-2 py-1 font-mono text-center text-ink" />
+                <input type="text" id="q5a_q" placeholder="q" class="bg-white border border-line rounded-sm px-2 py-1 font-mono text-center text-ink" />
+                <input type="text" id="q5a_x1" placeholder="x₁" class="bg-white border border-line rounded-sm px-2 py-1 font-mono text-center text-ink" />
+                <input type="text" id="q5a_x2" placeholder="x₂" class="bg-white border border-line rounded-sm px-2 py-1 font-mono text-center text-ink" />
+              </div>
+            </div>
+
+            <div class="p-3.5 border border-line rounded-sm bg-paper space-y-2">
+              <span class="font-mono font-semibold block">b) x² − 4x − 12 = 0</span>
+              <div class="grid grid-cols-4 gap-2">
+                <input type="text" id="q5b_p" placeholder="p" class="bg-white border border-line rounded-sm px-2 py-1 font-mono text-center text-ink" />
+                <input type="text" id="q5b_q" placeholder="q" class="bg-white border border-line rounded-sm px-2 py-1 font-mono text-center text-ink" />
+                <input type="text" id="q5b_x1" placeholder="x₁" class="bg-white border border-line rounded-sm px-2 py-1 font-mono text-center text-ink" />
+                <input type="text" id="q5b_x2" placeholder="x₂" class="bg-white border border-line rounded-sm px-2 py-1 font-mono text-center text-ink" />
+              </div>
+            </div>
+          </div>
+          <div id="fb-q5" class="text-xs"></div>
+          <div class="hidden print-grid"></div>
+        </div>
+
+        <!-- Aufgabe 6 -->
+        <div class="sheet-card p-5 sm:p-7 space-y-4">
+          <div class="flex justify-between items-baseline border-b border-line pb-2">
+            <h3 class="editorial-title text-lg font-bold text-ink">Aufgabe 6: Sachaufgabe</h3>
+            <span class="font-mono text-xs text-muted">(5 Punkte)</span>
+          </div>
+          <p class="text-sm">
+            Ein rechteckiges Blumenbeet soll angelegt werden. Seine Länge ist um <span class="font-mono">3 m</span> größer als seine Breite <span class="font-mono">x</span>. Der Flächeninhalt beträgt <span class="font-mono">28 m²</span>.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs no-print">
+            <label class="p-2.5 border border-line rounded-sm bg-paper space-y-1">
+              <span class="block text-muted">a) Gleichung (= 0):</span>
+              <input type="text" id="q6_eq" placeholder="x² + 3x - 28 = 0" class="w-full bg-white border border-line rounded-sm px-2.5 py-1 font-mono text-ink" />
+            </label>
+            <label class="p-2.5 border border-line rounded-sm bg-paper space-y-1">
+              <span class="block text-muted">b) Breite (in m):</span>
+              <input type="text" id="q6_w" placeholder="z. B. 4" class="w-full bg-white border border-line rounded-sm px-2.5 py-1 font-mono text-ink" />
+            </label>
+            <label class="p-2.5 border border-line rounded-sm bg-paper space-y-1">
+              <span class="block text-muted">b) Länge (in m):</span>
+              <input type="text" id="q6_l" placeholder="z. B. 7" class="w-full bg-white border border-line rounded-sm px-2.5 py-1 font-mono text-ink" />
+            </label>
+          </div>
+          <div id="fb-q6" class="text-xs"></div>
+          <div class="hidden print-grid"></div>
+        </div>
+
+        <div class="note-box p-3.5 rounded-sm text-xs text-ink no-print">
+          <strong>Speicherhinweis:</strong> Beim Senden werden Name/Kürzel, Punkte, Note, Bearbeitungszeit, Antworten und Zeitstempel an Supabase gesendet (falls konfiguriert). Sind noch Platzhalter eingetragen oder ist Supabase nicht erreichbar, erfolgt automatisch ein lokaler Fallback über <span class="font-mono">localStorage</span> auf diesem Gerät.
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1 no-print">
+          <button type="button" onclick="clearExamInputs()" class="w-full sm:w-auto px-4 py-2 border border-line bg-sheet hover:bg-accentSoft text-ink text-xs font-medium rounded-sm">
+            Eingaben löschen
+          </button>
+          <button type="submit" class="w-full sm:w-auto px-6 py-2.5 bg-navy hover:bg-navyDark text-white text-xs sm:text-sm font-semibold rounded-sm">
+            Arbeit auswerten
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BEREICH 4: MUSTERLÖSUNGEN                                 -->
+    <!-- ========================================================= -->
+    <section id="panel-solutions" class="tab-panel hidden space-y-6">
+      <div class="sheet-card p-5 sm:p-7 space-y-5">
+        <div class="border-b-2 border-navy pb-3">
+          <h2 class="text-xl sm:text-2xl font-bold text-ink">Musterlösungen &amp; Bewertungsschlüssel</h2>
+          <p class="text-xs sm:text-sm text-muted mt-0.5">Vollständige Rechenwege zur Probe-Klassenarbeit (36 Punkte)</p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-center border-collapse border border-line">
+            <thead>
+              <tr class="bg-paper text-ink">
+                <th class="p-2 border border-line">Note</th>
+                <th class="p-2 border border-line">1 (sehr gut)</th>
+                <th class="p-2 border border-line">2 (gut)</th>
+                <th class="p-2 border border-line">3 (befriedigend)</th>
+                <th class="p-2 border border-line">4 (ausreichend)</th>
+                <th class="p-2 border border-line">5 (mangelhaft)</th>
+                <th class="p-2 border border-line">6 (ungenügend)</th>
+              </tr>
+            </thead>
+            <tbody class="font-mono">
+              <tr>
+                <td class="p-2 border border-line font-semibold bg-paper">Punkte</td>
+                <td class="p-2 border border-line">32 – 36 P.</td>
+                <td class="p-2 border border-line">27 – 31,5 P.</td>
+                <td class="p-2 border border-line">22 – 26,5 P.</td>
+                <td class="p-2 border border-line">17 – 21,5 P.</td>
+                <td class="p-2 border border-line">8 – 16,5 P.</td>
+                <td class="p-2 border border-line">0 – 7,5 P.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="space-y-5 text-xs sm:text-sm">
+          <div class="border-t border-line pt-4 space-y-1.5">
+            <h3 class="editorial-title text-base font-bold text-ink">Zu Aufgabe 1 (6 Punkte)</h3>
+            <p><strong>a)</strong> Einsetzen in <span class="font-mono">y = x²</span>: <span class="font-mono">(−4)² = 16</span> → <span class="font-mono">16 = 16</span> (<strong>A liegt darauf</strong>); <span class="font-mono">(1,5)² = 2,25 ≠ 2,5</span> (<strong>B liegt nicht darauf</strong>).</p>
+            <p><strong>b)</strong> <span class="font-mono">y = (2,3)² = 5,29</span> → <strong>C(2,3 | 5,29)</strong>; <span class="font-mono">x² = 12,25</span> → <strong>x₁ = 3,5</strong> und <strong>x₂ = −3,5</strong>.</p>
+          </div>
+
+          <div class="border-t border-line pt-4 space-y-1.5">
+            <h3 class="editorial-title text-base font-bold text-ink">Zu Aufgabe 2 (7 Punkte)</h3>
+            <p><strong>a)</strong> <span class="font-mono">f(x) = −0,25(x − 3)² + 4</span>: nach unten geöffnet (<span class="font-mono">a &lt; 0</span>), gestreckt / breiter (<span class="font-mono">|a| = 0,25 &lt; 1</span>), Scheitelpunkt <strong>S(3 | 4)</strong>.</p>
+            <p><strong>b)</strong> 1. <strong>S₁(−5 | −1)</strong> · 2. <strong>S₂(1,5 | 3)</strong> · 3. <strong>S₃(0 | −7)</strong>.</p>
+          </div>
+
+          <div class="border-t border-line pt-4 space-y-1.5">
+            <h3 class="editorial-title text-base font-bold text-ink">Zu Aufgabe 3 (6 Punkte)</h3>
+            <p><strong>a)</strong> <strong>y = (x − 2,5)² − 6</strong> sowie <strong>y = 0,5(x + 3)² + 1</strong>.</p>
+            <p><strong>b)</strong> <span class="font-mono">y = 2 · (3 − 2)² + 3 = 2 · 1 + 3 = 5</span> → da <span class="font-mono">5 = 5</span>, <strong>liegt P(3 | 5) auf dem Graphen</strong>.</p>
+          </div>
+
+          <div class="border-t border-line pt-4 space-y-1.5">
+            <h3 class="editorial-title text-base font-bold text-ink">Zu Aufgabe 4 (6 Punkte)</h3>
+            <p class="font-mono"><strong>a)</strong> (x + 2)² − 16 = 0 | +16 ⇒ (x + 2)² = 16 | √ ⇒ x + 2 = ±4 ⇒ <strong>x₁ = 2, x₂ = −6</strong>.</p>
+            <p class="font-mono"><strong>b)</strong> 0,5(x − 3)² − 2 = 0 | +2 ⇒ 0,5(x − 3)² = 2 | :0,5 ⇒ (x − 3)² = 4 | √ ⇒ x − 3 = ±2 ⇒ <strong>x₁ = 5, x₂ = 1</strong>.</p>
+            <p><strong>c)</strong> <span class="font-mono">2(x + 4)² + 10 = 0 ⇒ (x + 4)² = −5</span> → <strong>Keine Nullstellen</strong> (keine reelle Wurzel aus einer negativen Zahl).</p>
+          </div>
+
+          <div class="border-t border-line pt-4 space-y-1.5">
+            <h3 class="editorial-title text-base font-bold text-ink">Zu Aufgabe 5 (6 Punkte)</h3>
+            <p class="font-mono"><strong>a)</strong> p = 10, q = 21 ⇒ x₁,₂ = −5 ± √(25 − 21) = −5 ± 2 ⇒ <strong>x₁ = −3, x₂ = −7</strong>.</p>
+            <p class="font-mono"><strong>b)</strong> p = −4, q = −12 ⇒ x₁,₂ = 2 ± √(4 − (−12)) = 2 ± 4 ⇒ <strong>x₁ = 6, x₂ = −2</strong>.</p>
+          </div>
+
+          <div class="border-t border-line pt-4 space-y-1.5">
+            <h3 class="editorial-title text-base font-bold text-ink">Zu Aufgabe 6 (5 Punkte)</h3>
+            <p><strong>a)</strong> Breite <span class="font-mono">x</span>, Länge <span class="font-mono">x + 3</span> ⇒ <span class="font-mono">x · (x + 3) = 28 ⇔ <strong>x² + 3x − 28 = 0</strong></span>.</p>
+            <p><strong>b)</strong> Mit <span class="font-mono">p = 3</span>, <span class="font-mono">q = −28</span>: <span class="font-mono">x₁,₂ = −1,5 ± √(2,25 + 28) = −1,5 ± 5,5 ⇒ x₁ = 4, x₂ = −7</span>. Da eine Länge nicht negativ sein kann, entfällt <span class="font-mono">−7</span>. <strong>Antwort: Breite 4 m, Länge 7 m.</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BEREICH 5: ADMIN-ANSICHT (PIN-GESCHÜTZT)                  -->
+    <!-- ========================================================= -->
+    <section id="panel-admin" class="tab-panel hidden space-y-6">
+      <div class="sheet-card p-5 sm:p-7 space-y-4">
+        <div class="border-b-2 border-navy pb-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-ink">Admin-Ansicht: Eingegangene Probe-Klassenarbeiten</h2>
+            <p class="text-xs sm:text-sm text-muted mt-0.5">PIN-geschützter Bereich zum Einsehen, Filtern, Aktualisieren und Löschen von Ergebnissen</p>
+          </div>
+          <span id="storage-mode-badge" class="font-mono text-xs px-2.5 py-1 border border-line rounded-sm bg-paper text-ink self-start">
+            Speicher: wird geprüft...
+          </span>
+        </div>
+
+        <!-- Hinweise zu vercel.json, Supabase & PIN-Sicherheit -->
+        <div class="note-box p-3.5 rounded-sm text-xs text-ink space-y-1.5">
+          <p class="font-semibold text-navy">Hinweise zu Vercel-Routing (/admin), Supabase &amp; Sicherheit</p>
+          <p>
+            <strong>1. Direktaufruf über <span class="font-mono">vercel.app/admin</span>:</strong> Lege im Projektordner neben der <span class="font-mono">index.html</span> eine <span class="font-mono">vercel.json</span> an, damit <span class="font-mono">/admin</span> sauber auf <span class="font-mono">/index.html</span> weiterleitet: <span class="font-mono">{"rewrites":[{"source":"/admin","destination":"/index.html"}]}</span>. Auch <span class="font-mono">/#/admin</span> und <span class="font-mono">?admin=1</span> öffnen diesen Bereich direkt.
+          </p>
+          <p>
+            <strong>2. Supabase-Tabelle &amp; Konfiguration:</strong> Trage oben im Script <span class="font-mono">SUPABASE_URL</span> und <span class="font-mono">SUPABASE_ANON_KEY</span> ein und lege in Supabase die Tabelle <span class="font-mono">ergebnisse</span> an (Spalten: <span class="font-mono">id</span>, <span class="font-mono">teilnehmer</span>, <span class="font-mono">punkte</span>, <span class="font-mono">max_punkte</span>, <span class="font-mono">note</span>, <span class="font-mono">zeit_formatted</span>, <span class="font-mono">details</span>, <span class="font-mono">erstellt_am</span>). Solange Platzhalter stehen oder Supabase nicht erreichbar ist, wird automatisch <span class="font-mono">localStorage</span> genutzt.
+          </p>
+          <p>
+            <strong>3. PIN- &amp; Datensicherheit:</strong> Die PIN-Prüfung (<span class="font-mono">ADMIN_PIN</span>, Standard <span class="font-mono">081226</span>) läuft clientseitig im Browser als Sichtbarriere und ersetzt keinen serverseitigen Schutz. Nutze bei öffentlichen <span class="font-mono">anon</span>-Regeln am besten Kürzel statt sensibler Daten.
+          </p>
+        </div>
+
+        <!-- PIN-Anmeldung -->
+        <div id="admin-login-box" class="p-4 border border-line rounded-sm bg-paper max-w-md space-y-3">
+          <h3 class="editorial-title text-base font-bold text-ink">Admin-Anmeldung mit PIN</h3>
+          <p class="text-xs text-muted">Bitte gib den Admin-PIN ein, um die Ergebnisse anzuzeigen.</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              type="password"
+              id="admin-pin-input"
+              placeholder="PIN eingeben"
+              class="flex-1 bg-white border border-line rounded-sm px-3 py-1.5 font-mono text-sm text-ink"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();unlockAdmin();}"
+            />
+            <button type="button" onclick="unlockAdmin()" class="px-4 py-1.5 bg-navy hover:bg-navyDark text-white text-xs font-semibold rounded-sm">
+              Entsperren
+            </button>
+          </div>
+          <p id="admin-login-error" class="text-xs text-red-700 hidden"></p>
+        </div>
+
+        <!-- Geschützter Admin-Bereich -->
+        <div id="admin-dashboard" class="hidden space-y-5 pt-1">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-3">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <label for="admin-filter-input" class="text-muted">Filter:</label>
+              <input
+                type="text"
+                id="admin-filter-input"
+                placeholder="Name, Note oder Punkte..."
+                oninput="renderAdminSubmissions()"
+                class="bg-white border border-line rounded-sm px-2.5 py-1 text-xs text-ink"
+              />
+              <button type="button" onclick="refreshSubmissions()" class="px-2.5 py-1 border border-line bg-paper hover:bg-accentSoft text-ink rounded-sm">
+                Aktualisieren
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <button type="button" onclick="clearAllSubmissions()" class="px-3 py-1 border border-red-300 bg-white hover:bg-red-50 text-red-800 rounded-sm font-medium">
+                Alle löschen
+              </button>
+              <button type="button" onclick="lockAdmin()" class="px-3 py-1 bg-navy hover:bg-navyDark text-white rounded-sm font-medium">
+                Sperren
+              </button>
+            </div>
+          </div>
+
+          <div id="admin-summary-line" class="text-xs font-mono text-muted"></div>
+          <div id="admin-action-msg" class="text-xs text-navy font-medium hidden"></div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse border border-line">
+              <thead>
+                <tr class="bg-paper text-ink text-left">
+                  <th class="p-2 border border-line">Zeitstempel</th>
+                  <th class="p-2 border border-line">Teilnehmer</th>
+                  <th class="p-2 border border-line">Punkte</th>
+                  <th class="p-2 border border-line">Note</th>
+                  <th class="p-2 border border-line">Zeit</th>
+                  <th class="p-2 border border-line">Speicher</th>
+                  <th class="p-2 border border-line">Antworten</th>
+                  <th class="p-2 border border-line">Aktion</th>
+                </tr>
+              </thead>
+              <tbody id="admin-submissions-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-8 py-6 text-xs text-muted border-t border-line flex flex-col sm:flex-row justify-between gap-2 no-print">
+    <span>Mathe-Lernblatt · Quadratische Funktionen &amp; Gleichungen</span>
+    <span>Klassenarbeit am Di, 08.12.2026</span>
+  </footer>
+
+  <script>
+    // =========================================================
+    // 1. KONFIGURATION (SUPABASE & ADMIN-PIN)
+    // =========================================================
+    const SUPABASE_URL = "https://DEIN-PROJEKT.supabase.co";
+    const SUPABASE_ANON_KEY = "DEIN_ANON_PUBLIC_KEY";
+    const SUPABASE_TABLE = "ergebnisse";
+    const ADMIN_PIN = "081226";
+
+    const LOCAL_PROGRESS_KEY = "mathe_lernplan_081226_v2";
+    const LOCAL_SUBMISSIONS_KEY = "mathe_probe_ergebnisse_081226_v2";
+
+    const LEARNING_DAYS = [
+      {
+        day: 1,
+        date: "Di, 01.12.2026",
+        title: "Normalparabel & Punktprobe",
+        topicTab: "notes",
+        anchor: "#topic-1",
+        tasks: [
+          "Lernzettel Kapitel 1 & 2 lesen und Wertetabelle von y = x² im Kopf bzw. auf Papier ausfüllen.",
+          "Buch S. 58 Nr. 1–2 bearbeiten (Normalparabel, Ablesen & Punktprobe)."
+        ]
+      },
+      {
+        day: 2,
+        date: "Mi, 02.12.2026",
+        title: "Verschiebung in x- und y-Richtung",
+        topicTab: "notes",
+        anchor: "#topic-3",
+        tasks: [
+          "Lernzettel Kapitel 3 durcharbeiten und im Koordinatensystem d und e testen.",
+          "Auf Vorzeichenwechsel in der Klammer (x − d)² achten."
+        ]
+      },
+      {
+        day: 3,
+        date: "Do, 03.12.2026",
+        title: "Streckung, Stauchung & Scheitelpunktform",
+        topicTab: "notes",
+        anchor: "#topic-5",
+        tasks: [
+          "Lernzettel Kapitel 4 & 5 lesen: Einfluss von a (Öffnung, gestaucht/gestreckt) und Scheitelpunkt S(d | e).",
+          "Buch S. 64 Nr. 1–3 bearbeiten."
+        ]
+      },
+      {
+        day: 4,
+        date: "Fr, 04.12.2026",
+        title: "Nullstellen in der Scheitelpunktform",
+        topicTab: "notes",
+        anchor: "#topic-6",
+        tasks: [
+          "Lernzettel Kapitel 6 Schritt für Schritt nachvollziehen (y = 0 setzen, umstellen, ±-Wurzel).",
+          "Buch S. 64 Nr. 4–5 bearbeiten und prüfen, wann es keine Nullstellen gibt."
+        ]
+      },
+      {
+        day: 5,
+        date: "Sa, 05.12.2026",
+        title: "Nullstellen in Allgemeiner Form (p-q-Formel)",
+        topicTab: "notes",
+        anchor: "#topic-7",
+        tasks: [
+          "Lernzettel Kapitel 7 durcharbeiten: p und q mit Vorzeichen bestimmen und in die p-q-Formel einsetzen.",
+          "Buch S. 64 Nr. 6–7 bearbeiten."
+        ]
+      },
+      {
+        day: 6,
+        date: "So, 06.12.2026",
+        title: "Sachaufgaben & Gemischte Übungen",
+        topicTab: "notes",
+        anchor: "#topic-8",
+        tasks: [
+          "Lernzettel Kapitel 8 lesen und Gleichungen aus Flächenangaben aufstellen.",
+          "Buch S. 64 Nr. 14 bearbeiten und negative Lösungen im Sachkontext begründet verwerfen."
+        ]
+      },
+      {
+        day: 7,
+        date: "Mo, 07.12.2026",
+        title: "Generalprobe mit 45-Minuten-Timer",
+        topicTab: "exam",
+        anchor: "",
+        tasks: [
+          "Probe-Klassenarbeit unter realistischen Bedingungen mit 45-Minuten-Timer lösen.",
+          "Auswertung prüfen, Musterlösungen durchgehen und unsichere Themen im Lernzettel wiederholen."
+        ]
+      }
+    ];
+
+    let state = {
+      completedDays: [],
+      lastExamScore: null,
+      lastExamGrade: null
+    };
+
+    let submissionsCache = [];
+    let adminUnlocked = false;
+    let lastEvaluationDetail = null;
+
+    function isSupabaseConfigured() {
+      return (
+        typeof SUPABASE_URL === "string" &&
+        typeof SUPABASE_ANON_KEY === "string" &&
+        SUPABASE_URL.startsWith("https://") &&
+        !SUPABASE_URL.includes("DEIN-PROJEKT") &&
+        SUPABASE_ANON_KEY.length > 20 &&
+        !SUPABASE_ANON_KEY.includes("DEIN_ANON_PUBLIC_KEY")
+      );
+    }
+
+    function updateStorageBadge() {
+      const badge = document.getElementById("storage-mode-badge");
+      if (!badge) return;
+      badge.textContent = isSupabaseConfigured()
+        ? "Speicher: Supabase (mit localStorage-Fallback)"
+        : "Speicher: localStorage (Supabase nicht konfiguriert)";
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_PROGRESS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.completedDays)) state.completedDays = parsed.completedDays;
+          if (typeof parsed.lastExamScore === "number") state.lastExamScore = parsed.lastExamScore;
+          if (typeof parsed.lastExamGrade === "number") state.lastExamGrade = parsed.lastExamGrade;
+        }
+      } catch (err) {
+        console.warn("Lernplan-Speicher konnte nicht geladen werden:", err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(LOCAL_PROGRESS_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn("Lernplan-Speicher konnte nicht gespeichert werden:", err);
+      }
+    }
+
+    function loadLocalSubmissions() {
+      try {
+        const raw = localStorage.getItem(LOCAL_SUBMISSIONS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        submissionsCache = Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        console.warn("Lokale Ergebnisse konnten nicht geladen werden:", err);
+        submissionsCache = [];
+      }
+    }
+
+    function saveLocalSubmissions() {
+      try {
+        localStorage.setItem(LOCAL_SUBMISSIONS_KEY, JSON.stringify(submissionsCache));
+      } catch (err) {
+        console.warn("Lokale Ergebnisse konnten nicht gespeichert werden:", err);
+      }
+    }
+
+    // =========================================================
+    // 2. NAVIGATION & /admin ROUTING
+    // =========================================================
+    function isAdminUrl() {
+      const path = (window.location.pathname || "").toLowerCase().replace(/\/+$/, "");
+      const hash = (window.location.hash || "").toLowerCase();
+      const params = new URLSearchParams(window.location.search || "");
+      return (
+        path === "/admin" ||
+        hash === "#/admin" ||
+        hash === "#admin" ||
+        params.get("admin") === "1" ||
+        params.get("admin") === "true"
+      );
+    }
+
+    function switchTab(tab, options = {}) {
+      const visibleTabs = ["plan", "notes", "exam", "solutions"];
+      const allowAdmin = tab === "admin" && (options.fromRoute || isAdminUrl());
+      const target = allowAdmin
+        ? "admin"
+        : (visibleTabs.includes(tab) ? tab : "plan");
+
+      const navEl = document.getElementById("main-nav");
+      if (navEl) {
+        navEl.classList.toggle("hidden", target === "admin");
+      }
+
+      ["plan", "notes", "exam", "solutions", "admin"].forEach(name => {
+        const panel = document.getElementById(`panel-${name}`);
+        const btn = document.getElementById(`tab-btn-${name}`);
+        if (panel) {
+          if (name === target) panel.classList.remove("hidden");
+          else panel.classList.add("hidden");
+        }
+        if (btn) {
+          if (name === target) btn.classList.add("active");
+          else btn.classList.remove("active");
+        }
+      });
+
+      if (options.updateUrl && target !== "admin") {
+        try {
+          const p = (window.location.pathname || "").toLowerCase().replace(/\/+$/, "");
+          if (p === "/admin") {
+            window.history.replaceState({}, "", "/");
+          }
+        } catch (_) {}
+      }
+
+      if (target === "notes") {
+        setTimeout(updateSimulator, 20);
+      } else if (target === "admin") {
+        updateStorageBadge();
+        if (adminUnlocked) {
+          refreshSubmissions();
+        } else if (options.focusPin) {
+          setTimeout(() => {
+            const pinInput = document.getElementById("admin-pin-input");
+            if (pinInput) pinInput.focus();
+          }, 40);
+        }
+      }
+    }
+
+    function checkAdminRoute() {
+      if (isAdminUrl()) {
+        switchTab("admin", { fromRoute: true, focusPin: true });
+        return true;
+      }
+      const adminPanel = document.getElementById("panel-admin");
+      if (adminPanel && !adminPanel.classList.contains("hidden")) {
+        switchTab("plan");
+      }
+      return false;
+    }
+
+    window.addEventListener("hashchange", () => {
+      checkAdminRoute();
+    });
+
+    window.addEventListener("popstate", () => {
+      checkAdminRoute();
+    });
+
+    // =========================================================
+    // 3. 7-TAGE-LERNPLAN & COUNTDOWN
+    // =========================================================
+    function updateCountdown() {
+      const examDate = new Date(2026, 11, 8);
+      const today = new Date();
+      const startToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const diffDays = Math.round((examDate - startToday) / (1000 * 60 * 60 * 24));
+      const el = document.getElementById("header-countdown");
+      if (!el) return;
+      if (diffDays > 1) el.textContent = `${diffDays} Tage`;
+      else if (diffDays === 1) el.textContent = "Morgen";
+      else if (diffDays === 0) el.textContent = "Heute";
+      else el.textContent = "Geschrieben";
+    }
+
+    function renderLearningPlan() {
+      const grid = document.getElementById("days-grid");
+      if (!grid) return;
+
+      grid.innerHTML = LEARNING_DAYS.map(item => {
+        const isDone = state.completedDays.includes(item.day);
+        const jumpAction = item.anchor
+          ? `goToTopic('${item.anchor}')`
+          : `switchTab('${item.topicTab}', { updateUrl: true })`;
+        const jumpLabel = item.anchor ? "Zum Lernzettel" : "Zur Probe-Arbeit";
+
+        return `
+          <article class="sheet-card p-5 sm:p-6 transition ${isDone ? "bg-accentSoft/60" : ""}">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-line">
+              <div class="flex items-start sm:items-center gap-3">
+                <input
+                  type="checkbox"
+                  id="day-check-${item.day}"
+                  ${isDone ? "checked" : ""}
+                  onchange="toggleDay(${item.day})"
+                  class="mt-1 sm:mt-0 w-4 h-4 accent-[#1F4E78] cursor-pointer"
+                />
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-xs font-semibold text-navy">Tag ${item.day}</span>
+                    <span class="font-mono text-xs text-muted">· ${item.date}</span>
+                  </div>
+                  <h3 class="editorial-title text-lg font-bold text-ink ${isDone ? "line-through text-muted" : ""}">
+                    ${escapeHtml(item.title)}
+                  </h3>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="${jumpAction}"
+                class="text-xs px-3 py-1.5 border border-line rounded bg-paper hover:bg-accentSoft text-ink font-medium self-start sm:self-center"
+              >
+                ${jumpLabel} →
+              </button>
+            </div>
+            <ul class="list-disc list-inside text-xs sm:text-sm text-ink space-y-1.5 pt-3">
+              ${item.tasks.map(t => `<li>${escapeHtml(t)}</li>`).join("")}
+            </ul>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function toggleDay(day) {
+      const idx = state.completedDays.indexOf(day);
+      if (idx >= 0) state.completedDays.splice(idx, 1);
+      else state.completedDays.push(day);
+      saveState();
+      renderLearningPlan();
+      updateProgressUI();
+    }
+
+    function goToTopic(anchor) {
+      switchTab("notes", { updateUrl: true });
+      setTimeout(() => {
+        const el = document.querySelector(anchor);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 40);
+    }
+
+    function updateProgressUI() {
+      const count = state.completedDays.length;
+      const pct = Math.round((count / LEARNING_DAYS.length) * 100);
+      document.getElementById("header-progress-text").textContent = `${pct}%`;
+      document.getElementById("plan-percent-label").textContent = `${count} / ${LEARNING_DAYS.length} Tage (${pct}%)`;
+      document.getElementById("plan-progress-bar").style.width = `${pct}%`;
+
+      const badge = document.getElementById("exam-score-badge");
+      if (state.lastExamScore !== null) {
+        badge.textContent = `${fmtNum(state.lastExamScore)} / 36 P. (Note ${state.lastExamGrade})`;
+      } else {
+        badge.textContent = "Noch nicht bewertet";
+      }
+    }
+
+    function resetAllProgress() {
+      state.completedDays = [];
+      state.lastExamScore = null;
+      state.lastExamGrade = null;
+      saveState();
+      renderLearningPlan();
+      updateProgressUI();
+    }
+
+    // =========================================================
+    // 4. KOORDINATENSYSTEM / PARABEL-PLOTTER
+    // =========================================================
+    function fmtNum(n) {
+      return Number(n).toString().replace(".", ",");
+    }
+
+    function resetSimulator() {
+      document.getElementById("slider-a").value = 1;
+      document.getElementById("slider-d").value = 0;
+      document.getElementById("slider-e").value = 0;
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      let a = parseFloat(document.getElementById("slider-a").value);
+      if (isNaN(a) || a === 0) a = 0.25;
+      const d = parseFloat(document.getElementById("slider-d").value) || 0;
+      const e = parseFloat(document.getElementById("slider-e").value) || 0;
+
+      document.getElementById("val-a").textContent = fmtNum(a);
+      document.getElementById("val-d").textContent = fmtNum(d);
+      document.getElementById("val-e").textContent = fmtNum(e);
+
+      const dPart = d === 0 ? "x²" : d > 0 ? `(x − ${fmtNum(d)})²` : `(x + ${fmtNum(Math.abs(d))})²`;
+      const ePart = e === 0 ? "" : e > 0 ? ` + ${fmtNum(e)}` : ` − ${fmtNum(Math.abs(e))}`;
+      document.getElementById("sim-equation").textContent = `f(x) = ${fmtNum(a)} · ${dPart}${ePart}`;
+      document.getElementById("sim-vertex").textContent = `S(${fmtNum(d)} | ${fmtNum(e)})`;
+
+      const dir = a > 0 ? "nach oben" : "nach unten";
+      const mag = Math.abs(a);
+      const form = mag === 1 ? "Normalparabel" : mag > 1 ? "gestaucht (schmaler)" : "gestreckt (breiter)";
+      document.getElementById("sim-shape").textContent = `${form}, ${dir}`;
+
+      const rhs = -e / a;
+      const zerosEl = document.getElementById("sim-zeros");
+      if (rhs < 0) {
+        zerosEl.textContent = "keine Nullstellen";
+      } else if (rhs === 0) {
+        zerosEl.textContent = `x = ${fmtNum(d)}`;
+      } else {
+        const r = Math.sqrt(rhs);
+        const x1 = +(d + r).toFixed(2);
+        const x2 = +(d - r).toFixed(2);
+        zerosEl.textContent = `x₁ = ${fmtNum(x1)}; x₂ = ${fmtNum(x2)}`;
+      }
+
+      drawCoordCanvas(a, d, e);
+    }
+
+    function drawCoordCanvas(a, d, e) {
+      const canvas = document.getElementById("parabolaCanvas");
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const size = Math.max(240, rect.width || 300);
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      const minV = -7;
+      const maxV = 7;
+      const scale = size / (maxV - minV);
+      const pxX = x => (x - minV) * scale;
+      const pxY = y => (maxV - y) * scale;
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.strokeStyle = "#E5E7EB";
+      ctx.lineWidth = 1;
+      for (let i = minV; i <= maxV; i++) {
+        ctx.beginPath();
+        ctx.moveTo(pxX(i), 0);
+        ctx.lineTo(pxX(i), size);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, pxY(i));
+        ctx.lineTo(size, pxY(i));
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = "#1E242B";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(0, pxY(0));
+      ctx.lineTo(size, pxY(0));
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(pxX(0), 0);
+      ctx.lineTo(pxX(0), size);
+      ctx.stroke();
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "10px 'JetBrains Mono', monospace";
+      for (let i = -6; i <= 6; i += 2) {
+        if (i !== 0) {
+          ctx.fillText(String(i), pxX(i) - 5, pxY(0) + 12);
+          ctx.fillText(String(i), pxX(0) + 4, pxY(i) + 3);
+        }
+      }
+
+      // Normalparabel y = x²
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "#94A3B8";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      for (let px = 0; px <= size; px += 2) {
+        const x = minV + px / scale;
+        const y = x * x;
+        if (px === 0) ctx.moveTo(px, pxY(y));
+        else ctx.lineTo(px, pxY(y));
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Aktuelle Parabel f(x) = a(x - d)² + e
+      ctx.strokeStyle = "#1F4E78";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let px = 0; px <= size; px += 2) {
+        const x = minV + px / scale;
+        const y = a * Math.pow(x - d, 2) + e;
+        if (px === 0) ctx.moveTo(px, pxY(y));
+        else ctx.lineTo(px, pxY(y));
+      }
+      ctx.stroke();
+
+      // Scheitelpunkt
+      ctx.fillStyle = "#1F4E78";
+      ctx.beginPath();
+      ctx.arc(pxX(d), pxY(e), 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // =========================================================
+    // 5. 45-MINUTEN-TIMER
+    // =========================================================
+    let remainingSec = 45 * 60;
+    let timerHandle = null;
+
+    function renderTimer() {
+      const m = Math.floor(remainingSec / 60);
+      const s = remainingSec % 60;
+      document.getElementById("exam-timer-display").textContent =
+        `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("timer-toggle-btn");
+      if (timerHandle) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+        btn.textContent = "Weiter";
+      } else {
+        btn.textContent = "Pause";
+        timerHandle = setInterval(() => {
+          if (remainingSec > 0) {
+            remainingSec--;
+            renderTimer();
+          } else {
+            clearInterval(timerHandle);
+            timerHandle = null;
+            btn.textContent = "Start";
+            gradeExam();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerHandle);
+      timerHandle = null;
+      remainingSec = 45 * 60;
+      document.getElementById("timer-toggle-btn").textContent = "Start";
+      renderTimer();
+    }
+
+    // =========================================================
+    // 6. AUSWERTUNG & SUPABASE-ÜBERMITTLUNG
+    // =========================================================
+    function numVal(id) {
+      const el = document.getElementById(id);
+      if (!el || !el.value) return NaN;
+      return parseFloat(el.value.trim().replace(",", ".").replace("−", "-"));
+    }
+
+    function sameNum(a, b, tol = 0.02) {
+      return !isNaN(a) && Math.abs(a - b) <= tol;
+    }
+
+    function normStr(id) {
+      const el = document.getElementById(id);
+      if (!el || !el.value) return "";
+      return el.value
+        .toLowerCase()
+        .replace(/\s+/g, "")
+        .replace(",", ".")
+        .replace("−", "-")
+        .replace("^2", "²");
+    }
+
+    function gradeExam() {
+      let total = 0;
+
+      // 1a (3 P.)
+      let p1a = 0;
+      if (document.getElementById("q1a_1").value === "ja") p1a += 1.5;
+      if (document.getElementById("q1a_2").value === "nein") p1a += 1.5;
+      total += p1a;
+      document.getElementById("fb-q1a").innerHTML = p1a === 3
+        ? `<span class="text-navy font-semibold">Richtig (3 / 3 P.)</span>`
+        : `<span class="text-muted">Erreicht: ${fmtNum(p1a)} / 3 P. (A liegt darauf, B nicht)</span>`;
+
+      // 1b (3 P.)
+      let p1b = 0;
+      if (sameNum(numVal("q1b_c"), 5.29)) p1b += 1.5;
+      const dVals = [numVal("q1b_d1"), numVal("q1b_d2")];
+      if (dVals.some(v => sameNum(v, 3.5)) && dVals.some(v => sameNum(v, -3.5))) p1b += 1.5;
+      else if (dVals.some(v => sameNum(Math.abs(v), 3.5))) p1b += 0.75;
+      total += p1b;
+      document.getElementById("fb-q1b").innerHTML = p1b === 3
+        ? `<span class="text-navy font-semibold">Richtig (3 / 3 P.)</span>`
+        : `<span class="text-muted">Erreicht: ${fmtNum(p1b)} / 3 P. (y = 5,29; x₁ = 3,5; x₂ = −3,5)</span>`;
+
+      // 2a (4 P.)
+      let p2a = 0;
+      if (document.getElementById("q2a_open").value === "unten") p2a += 1;
+      if (document.getElementById("q2a_form").value === "breiter") p2a += 1;
+      if (sameNum(numVal("q2a_sx"), 3)) p2a += 1;
+      if (sameNum(numVal("q2a_sy"), 4)) p2a += 1;
+      total += p2a;
+      document.getElementById("fb-q2a").innerHTML = p2a === 4
+        ? `<span class="text-navy font-semibold">Richtig (4 / 4 P.)</span>`
+        : `<span class="text-muted">Erreicht: ${fmtNum(p2a)} / 4 P. (nach unten, breiter, S(3 | 4))</span>`;
+
+      // 2b (3 P.)
+      let p2b = 0;
+      if (sameNum(numVal("q2b_1x"), -5) && sameNum(numVal("q2b_1y"), -1)) p2b += 1;
+      if (sameNum(numVal("q2b_2x"), 1.5) && sameNum(numVal("q2b_2y"), 3)) p2b += 1;
+      if (sameNum(numVal("q2b_3x"), 0) && sameNum(numVal("q2b_3y"), -7)) p2b += 1;
+      total += p2b;
+      document.getElementById("fb-q2b").innerHTML = p2b === 3
+        ? `<span class="text-navy font-semibold">Richtig (3 / 3 P.)</span>`
+        : `<span class="text-muted">Erreicht: ${fmtNum(p2b)} / 3 P. (S₁(−5|−1), S₂(1,5|3), S₃(0|−7))</span>`;
+
+      // 3a (3 P.)
+      let p3a = 0;
+      if (normStr("q3a_1").includes("(x-2.5)²-6")) p3a += 1.5;
+      const e32 = normStr("q3a_2");
+      if (e32.includes("0.5(x+3)²+1") || e32.includes("0.5*(x+3)²+1")) p3a += 1.5;
+      total += p3a;
+      document.getElementById("fb-q3a").innerHTML = p3a === 3
+        ? `<span class="text-navy font-semibold">Richtig (3 / 3 P.)</span>`
+        : `<span class="text-muted">Erreicht: ${fmtNum(p3a)} / 3 P.</span>`;
+
+      // 3b (3 P.)
+      let p3b = 0;
+      if (sameNum(numVal("q3b_y"), 5)) p3b += 1.5;
+      if (document.getElementById("q3b_res").value === "ja") p3b += 1.5;
+      total += p3b;
+      document.getElementById("fb-q3b").innerHTML = p3b === 3
+        ? `<span class="text-navy font-semibold">Richtig (3 / 3 P.)</span>`
+        : `<span class="text-muted">Erreicht: ${fmtNum(p3b)} / 3 P. (y = 5, ja)</span>`;
+
+      // 4 (6 P.)
+      let p4 = 0;
+      const a4 = [numVal("q4a_1"), numVal("q4a_2")];
+      if (a4.some(v => sameNum(v, 2)) && a4.some(v => sameNum(v, -6))) p4 += 2;
+      const b4 = [numVal("q4b_1"), numVal("q4b_2")];
+      if (b4.some(v => sameNum(v, 5)) && b4.some(v => sameNum(v, 1))) p4 += 2;
+      if (document.getElementById("q4c").value === "keine") p4 += 2;
+      total += p4;
+      document.getElementById("fb-q4").innerHTML = p4 === 6
+        ? `<span class="text-navy font-semibold">Richtig (6 / 6 P.)</span>`
+        : `<span class="text-muted">Erreicht: ${fmtNum(p4)} / 6 P. (a: 2 &amp; −6; b: 5 &amp; 1; c: keine)</span>`;
+
+      // 5 (6 P.)
+      let p5 = 0;
+      if (sameNum(numVal("q5a_p"), 10) && sameNum(numVal("q5a_q"), 21)) p5 += 1;
+      const x5a = [numVal("q5a_x1"), numVal("q5a_x2")];
+      if (x5a.some(v => sameNum(v, -3)) && x5a.some(v => sameNum(v, -7))) p5 += 2;
+
+      if (sameNum(numVal("q5b_p"), -4) && sameNum(numVal("q5b_q"), -12)) p5 += 1;
+      const x5b = [numVal("q5b_x1"), numVal("q5b_x2")];
+      if (x5b.some(v => sameNum(v, 6)) && x5b.some(v => sameNum(v, -2))) p5 += 2;
+      total += p5;
+      document.getElementById("fb-q5").innerHTML = p5 === 6
+        ? `<span class="text-navy font-semibold">Richtig (6 / 6 P.)</span>`
+        : `<span class="text-muted">Erreicht: ${fmtNum(p5)} / 6 P. (a: −3 &amp; −7; b: 6 &amp; −2)</span>`;
+
+      // 6 (5 P.)
+      let p6 = 0;
+      const eq6 = normStr("q6_eq");
+      if (eq6.includes("x²+3x-28=0") || eq6.includes("x(x+3)=28")) p6 += 2;
+      if (sameNum(numVal("q6_w"), 4)) p6 += 1.5;
+      if (sameNum(numVal("q6_l"), 7)) p6 += 1.5;
+      total += p6;
+      document.getElementById("fb-q6").innerHTML = p6 === 5
+        ? `<span class="text-navy font-semibold">Richtig (5 / 5 P.)</span>`
+        : `<span class="text-muted">Erreicht: ${fmtNum(p6)} / 5 P. (x² + 3x − 28 = 0; Breite 4 m, Länge 7 m)</span>`;
+
+      let grade = 6;
+      if (total >= 32) grade = 1;
+      else if (total >= 27) grade = 2;
+      else if (total >= 22) grade = 3;
+      else if (total >= 17) grade = 4;
+      else if (total >= 8) grade = 5;
+
+      state.lastExamScore = total;
+      state.lastExamGrade = grade;
+      saveState();
+      updateProgressUI();
+
+      const elapsedSec = Math.max(0, 45 * 60 - remainingSec);
+      lastEvaluationDetail = {
+        score: total,
+        maxScore: 36,
+        grade: grade,
+        elapsedSeconds: elapsedSec,
+        elapsedFormatted: formatElapsed(elapsedSec),
+        answers: collectExamAnswers()
+      };
+
+      const statusMsg = document.getElementById("submission-status-msg");
+      statusMsg.classList.add("hidden");
+      statusMsg.textContent = "";
+
+      const banner = document.getElementById("exam-result-banner");
+      banner.classList.remove("hidden");
+      document.getElementById("result-headline").textContent = `Ergebnis: ${fmtNum(total)} / 36 Punkte`;
+      document.getElementById("result-grade").textContent = String(grade);
+      banner.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function formatElapsed(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")} Min.`;
+    }
+
+    function collectExamAnswers() {
+      const ids = [
+        "q1a_1", "q1a_2", "q1b_c", "q1b_d1", "q1b_d2",
+        "q2a_open", "q2a_form", "q2a_sx", "q2a_sy",
+        "q2b_1x", "q2b_1y", "q2b_2x", "q2b_2y", "q2b_3x", "q2b_3y",
+        "q3a_1", "q3a_2", "q3b_y", "q3b_res",
+        "q4a_1", "q4a_2", "q4b_1", "q4b_2", "q4c",
+        "q5a_p", "q5a_q", "q5a_x1", "q5a_x2",
+        "q5b_p", "q5b_q", "q5b_x1", "q5b_x2",
+        "q6_eq", "q6_w", "q6_l"
+      ];
+      const out = {};
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        out[id] = el ? el.value : "";
+      });
+      return out;
+    }
+
+    function getSupabaseHeaders() {
+      return {
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+        "Content-Type": "application/json"
+      };
+    }
+
+    async function insertSupabaseSubmission(payload) {
+      const url = `${SUPABASE_URL.replace(/\/+$/, "")}/rest/v1/${SUPABASE_TABLE}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { ...getSupabaseHeaders(), "Prefer": "return=representation" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        throw new Error(`Supabase HTTP ${res.status}: ${errText || res.statusText}`);
+      }
+      const rows = await res.json().catch(() => []);
+      return Array.isArray(rows) && rows[0] ? rows[0] : payload;
+    }
+
+    async function fetchSupabaseSubmissions() {
+      const url = `${SUPABASE_URL.replace(/\/+$/, "")}/rest/v1/${SUPABASE_TABLE}?select=*&order=erstellt_am.desc`;
+      const res = await fetch(url, { headers: getSupabaseHeaders() });
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        throw new Error(`Supabase HTTP ${res.status}: ${errText || res.statusText}`);
+      }
+      const rows = await res.json();
+      return Array.isArray(rows) ? rows : [];
+    }
+
+    async function deleteSupabaseSubmission(row) {
+      const base = `${SUPABASE_URL.replace(/\/+$/, "")}/rest/v1/${SUPABASE_TABLE}`;
+      const query = row.id
+        ? `id=eq.${encodeURIComponent(row.id)}`
+        : `erstellt_am=eq.${encodeURIComponent(row.erstellt_am || "")}`;
+      const res = await fetch(`${base}?${query}`, {
+        method: "DELETE",
+        headers: getSupabaseHeaders()
+      });
+      if (!res.ok) {
+        throw new Error(`Supabase Löschen HTTP ${res.status}`);
+      }
+    }
+
+    function normalizeSubmissionRow(row, fallbackSource = "localStorage") {
+      return {
+        id: row.id || ("sub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+        erstellt_am: row.erstellt_am || new Date().toISOString(),
+        timestamp: row.timestamp || (row.erstellt_am ? new Date(row.erstellt_am).toLocaleString("de-DE") : new Date().toLocaleString("de-DE")),
+        studentName: row.teilnehmer || row.studentName || "Anonym",
+        score: Number(row.punkte ?? row.score ?? 0),
+        maxScore: Number(row.max_punkte ?? row.maxScore ?? 36),
+        grade: String(row.note ?? row.grade ?? "–"),
+        elapsedFormatted: row.zeit_formatted || row.elapsedFormatted || "–",
+        source: row.source || fallbackSource,
+        answers: row.details || row.answers || {}
+      };
+    }
+
+    async function submitExamResult() {
+      const statusMsg = document.getElementById("submission-status-msg");
+      if (!lastEvaluationDetail) {
+        gradeExam();
+      }
+      const rawName = document.getElementById("exam-student-name").value.trim();
+      const studentName = rawName || "Anonym (ohne Namen)";
+      const nowIso = new Date().toISOString();
+
+      const localEntry = {
+        id: "local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        erstellt_am: nowIso,
+        timestamp: new Date().toLocaleString("de-DE"),
+        studentName: studentName,
+        score: lastEvaluationDetail.score,
+        maxScore: lastEvaluationDetail.maxScore,
+        grade: lastEvaluationDetail.grade,
+        elapsedFormatted: lastEvaluationDetail.elapsedFormatted,
+        source: "localStorage",
+        answers: lastEvaluationDetail.answers
+      };
+
+      if (isSupabaseConfigured()) {
+        try {
+          const dbPayload = {
+            teilnehmer: studentName,
+            punkte: lastEvaluationDetail.score,
+            max_punkte: lastEvaluationDetail.maxScore,
+            note: String(lastEvaluationDetail.grade),
+            zeit_formatted: lastEvaluationDetail.elapsedFormatted,
+            details: lastEvaluationDetail.answers,
+            erstellt_am: nowIso
+          };
+          const created = await insertSupabaseSubmission(dbPayload);
+          const norm = normalizeSubmissionRow(created, "Supabase");
+          submissionsCache.unshift(norm);
+          statusMsg.classList.remove("hidden");
+          statusMsg.textContent = `Ergebnis für „${studentName}“ (${fmtNum(norm.score)}/36 P., Note ${norm.grade}) wurde an Supabase gesendet.`;
+          if (adminUnlocked) renderAdminSubmissions();
+          return;
+        } catch (err) {
+          console.warn("Supabase-Übermittlung fehlgeschlagen, nutze localStorage-Fallback:", err);
+          localEntry.source = "localStorage (Fallback)";
+          submissionsCache.unshift(localEntry);
+          saveLocalSubmissions();
+          statusMsg.classList.remove("hidden");
+          statusMsg.textContent = `Supabase aktuell nicht erreichbar (${err.message}). Ergebnis wurde lokal im Browser gespeichert.`;
+          if (adminUnlocked) renderAdminSubmissions();
+          return;
+        }
+      }
+
+      submissionsCache.unshift(localEntry);
+      saveLocalSubmissions();
+      statusMsg.classList.remove("hidden");
+      statusMsg.textContent = `Ergebnis für „${studentName}“ (${fmtNum(localEntry.score)}/36 P., Note ${localEntry.grade}) wurde lokal im Browser gespeichert.`;
+      if (adminUnlocked) renderAdminSubmissions();
+    }
+
+    function clearExamInputs() {
+      document.getElementById("exam-form").reset();
+      ["fb-q1a", "fb-q1b", "fb-q2a", "fb-q2b", "fb-q3a", "fb-q3b", "fb-q4", "fb-q5", "fb-q6"].forEach(id => {
+        document.getElementById(id).innerHTML = "";
+      });
+      document.getElementById("exam-result-banner").classList.add("hidden");
+      lastEvaluationDetail = null;
+    }
+
+    // =========================================================
+    // 7. ADMIN-ANSICHT (PIN, LADEN, FILTER, LÖSCHEN)
+    // =========================================================
+    function setAdminMsg(msg) {
+      const el = document.getElementById("admin-action-msg");
+      if (!el) return;
+      if (!msg) {
+        el.classList.add("hidden");
+        el.textContent = "";
+      } else {
+        el.classList.remove("hidden");
+        el.textContent = msg;
+      }
+    }
+
+    function unlockAdmin() {
+      const entered = document.getElementById("admin-pin-input").value.trim();
+      const errEl = document.getElementById("admin-login-error");
+      if (entered === ADMIN_PIN) {
+        adminUnlocked = true;
+        errEl.classList.add("hidden");
+        errEl.textContent = "";
+        document.getElementById("admin-pin-input").value = "";
+        document.getElementById("admin-login-box").classList.add("hidden");
+        document.getElementById("admin-dashboard").classList.remove("hidden");
+        refreshSubmissions();
+      } else {
+        errEl.classList.remove("hidden");
+        errEl.textContent = "Falscher PIN. Bitte erneut versuchen.";
+      }
+    }
+
+    function lockAdmin() {
+      adminUnlocked = false;
+      setAdminMsg("");
+      document.getElementById("admin-dashboard").classList.add("hidden");
+      document.getElementById("admin-login-box").classList.remove("hidden");
+    }
+
+    async function refreshSubmissions() {
+      updateStorageBadge();
+      setAdminMsg("");
+      loadLocalSubmissions();
+      const localItems = [...submissionsCache];
+
+      if (isSupabaseConfigured()) {
+        try {
+          const remoteRows = await fetchSupabaseSubmissions();
+          const remoteItems = remoteRows.map(r => normalizeSubmissionRow(r, "Supabase"));
+          submissionsCache = [...remoteItems, ...localItems.filter(l => l.source !== "Supabase")];
+        } catch (err) {
+          console.warn("Supabase-Abruf fehlgeschlagen, zeige lokale Einträge:", err);
+          submissionsCache = localItems;
+          setAdminMsg(`Hinweis: Supabase konnte nicht geladen werden (${err.message}). Es werden lokale Einträge angezeigt.`);
+        }
+      } else {
+        submissionsCache = localItems;
+      }
+
+      if (adminUnlocked) renderAdminSubmissions();
+    }
+
+    function getFilteredSubmissions() {
+      const q = (document.getElementById("admin-filter-input").value || "").trim().toLowerCase();
+      if (!q) return submissionsCache;
+      return submissionsCache.filter(item => {
+        const nameMatch = (item.studentName || "").toLowerCase().includes(q);
+        const gradeMatch = (`note ${item.grade}`).includes(q) || String(item.grade) === q;
+        const scoreMatch = String(item.score).includes(q);
+        return nameMatch || gradeMatch || scoreMatch;
+      });
+    }
+
+    function renderAdminSubmissions() {
+      const tbody = document.getElementById("admin-submissions-tbody");
+      const summary = document.getElementById("admin-summary-line");
+      const rows = getFilteredSubmissions();
+
+      if (rows.length === 0) {
+        summary.textContent = "0 Einträge vorhanden.";
+        tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-muted">Noch keine Ergebnisse vorhanden.</td></tr>`;
+        return;
+      }
+
+      const avg = rows.reduce((acc, r) => acc + (Number(r.score) || 0), 0) / rows.length;
+      summary.textContent = `Angezeigt: ${rows.length} (gesamt: ${submissionsCache.length}) · Durchschnitt: ${fmtNum(avg.toFixed(1))} / 36 P.`;
+
+      tbody.innerHTML = rows.map(item => {
+        const ansPreview = item.answers && typeof item.answers === "object"
+          ? Object.entries(item.answers)
+              .filter(([, v]) => v !== "")
+              .slice(0, 5)
+              .map(([k, v]) => `${k}:${v}`)
+              .join(", ") || "–"
+          : "–";
+
+        return `
+          <tr class="odd:bg-white even:bg-paper">
+            <td class="p-2 border border-line font-mono whitespace-nowrap">${escapeHtml(item.timestamp || "")}</td>
+            <td class="p-2 border border-line font-semibold">${escapeHtml(item.studentName || "")}</td>
+            <td class="p-2 border border-line font-mono">${fmtNum(item.score)} / ${item.maxScore || 36}</td>
+            <td class="p-2 border border-line font-mono font-bold text-navy">${escapeHtml(String(item.grade))}</td>
+            <td class="p-2 border border-line font-mono whitespace-nowrap">${escapeHtml(item.elapsedFormatted || "")}</td>
+            <td class="p-2 border border-line font-mono">${escapeHtml(item.source || "localStorage")}</td>
+            <td class="p-2 border border-line font-mono text-[11px] max-w-xs truncate" title="${escapeHtml(JSON.stringify(item.answers || {}))}">${escapeHtml(ansPreview)}</td>
+            <td class="p-2 border border-line">
+              <button type="button" onclick="deleteSubmission('${escapeAttr(item.id)}')" class="px-2 py-0.5 border border-line bg-white hover:bg-red-50 text-red-800 rounded-sm text-[11px]">
+                Löschen
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function deleteSubmission(id) {
+      const target = submissionsCache.find(r => r.id === id);
+      submissionsCache = submissionsCache.filter(r => r.id !== id);
+      saveLocalSubmissions();
+
+      if (target && target.source === "Supabase" && isSupabaseConfigured()) {
+        try {
+          await deleteSupabaseSubmission(target);
+          setAdminMsg("Eintrag in Supabase und lokal gelöscht.");
+        } catch (err) {
+          console.warn("Löschen in Supabase fehlgeschlagen:", err);
+          setAdminMsg(`Lokal gelöscht, Supabase-Löschen fehlgeschlagen (${err.message}).`);
+        }
+      } else {
+        setAdminMsg("Eintrag gelöscht.");
+      }
+      renderAdminSubmissions();
+    }
+
+    async function clearAllSubmissions() {
+      const remoteItems = submissionsCache.filter(r => r.source === "Supabase");
+      submissionsCache = [];
+      saveLocalSubmissions();
+
+      if (remoteItems.length > 0 && isSupabaseConfigured()) {
+        let failed = 0;
+        for (const r of remoteItems) {
+          try {
+            await deleteSupabaseSubmission(r);
+          } catch (_) {
+            failed++;
+          }
+        }
+        setAdminMsg(failed === 0
+          ? "Alle Einträge (inkl. Supabase) wurden gelöscht."
+          : `Lokale Einträge gelöscht; ${failed} Supabase-Eintrag/Einträge konnten nicht entfernt werden.`);
+      } else {
+        setAdminMsg("Alle lokalen Einträge wurden gelöscht.");
+      }
+      renderAdminSubmissions();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/'/g, "\\'");
+    }
+
+    // =========================================================
+    // 8. INITIALISIERUNG
+    // =========================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      loadLocalSubmissions();
+      updateStorageBadge();
+      updateCountdown();
+      renderLearningPlan();
+      updateProgressUI();
+      updateSimulator();
+      renderTimer();
+      checkAdminRoute();
+    });
+
+    window.addEventListener("resize", () => {
+      if (!document.getElementById("panel-notes").classList.contains("hidden")) {
+        updateSimulator();
+      }
+    });
+  </script>
+</body>
+</html>
