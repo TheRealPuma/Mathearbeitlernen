@@ -1221,7 +1221,9 @@
     (function () {
       const SUPABASE_URL = "https://lzjxyjylelkbnofjfmxr.supabase.co";
       const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx6anh5anlsZWxrYm5vZmpmbXhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMTMxOTAsImV4cCI6MjExMTY4OTE5MH0.vFmP8bRky79wBe7udNOka8XTFhGryVyJvgmuCB9MezQ";
-      const ADMIN_PIN = "081226";
+      const ADMIN_PIN = "torbentrouw";
+      const STORAGE_ADMIN_LOCKED_KEY = "mathe_admin_locked_device";
+      const STORAGE_ADMIN_OWNER_KEY = "mathe_admin_owner_device";
 
       const STORAGE_DAYS_KEY = "mathe_lernplan_2026_days";
       const STORAGE_EXAM_KEY = "mathe_probe_2026_inputs";
@@ -1830,121 +1832,165 @@
       }
 
       // 7. Admin-Ansicht (/admin)
-      let loadedAdminRows = [];
+let loadedAdminRows = [];
 
-      async function loadAdminSubmissions() {
-        const statusEl = document.getElementById("adminLoadStatus");
-        const tbody = document.getElementById("adminTableBody");
-        if (!tbody) return;
-        tbody.innerHTML = "";
+function getDeviceToken() {
+  try {
+    let token = localStorage.getItem(STORAGE_ADMIN_OWNER_KEY);
+    if (!token) {
+      token = "dev_" + Math.random().toString(36).slice(2) + "_" + Date.now().toString(36);
+      localStorage.setItem(STORAGE_ADMIN_OWNER_KEY, token);
+    }
+    return token;
+  } catch (e) {
+    return "fallback_device";
+  }
+}
 
-        let rows = [];
-        if (isSupabaseConfigured()) {
-          try {
-            const resp = await fetch(
-              SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/ergebnisse?select=*&order=erstellt_am.desc",
-              {
-                headers: {
-                  "apikey": SUPABASE_ANON_KEY,
-                  "Authorization": "Bearer " + SUPABASE_ANON_KEY
-                }
-              }
-            );
-            if (resp.ok) {
-              rows = await resp.json();
-            }
-          } catch (e) {}
-        }
+function isAdminUnlockedOnThisDevice() {
+  try {
+    const raw = localStorage.getItem(STORAGE_ADMIN_LOCKED_KEY);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    return parsed && parsed.locked === true && parsed.owner === getDeviceToken();
+  } catch (e) {
+    return false;
+  }
+}
 
-        if (!rows || rows.length === 0) {
-          try {
-            const localRaw = localStorage.getItem(STORAGE_SUBMISSIONS_KEY);
-            rows = localRaw ? JSON.parse(localRaw) : [];
-          } catch (e) {
-            rows = [];
+function lockAdminToThisDevice() {
+  try {
+    localStorage.setItem(
+      STORAGE_ADMIN_LOCKED_KEY,
+      JSON.stringify({ locked: true, owner: getDeviceToken(), at: new Date().toISOString() })
+    );
+  } catch (e) {}
+}
+
+function openAdminPanelDirectly() {
+  const lockBox = document.getElementById("adminLockBox");
+  const contentBox = document.getElementById("adminContentBox");
+  if (lockBox) lockBox.style.display = "none";
+  if (contentBox) contentBox.style.display = "block";
+  loadAdminSubmissions();
+}
+
+async function loadAdminSubmissions() {
+  const statusEl = document.getElementById("adminLoadStatus");
+  const tbody = document.getElementById("adminTableBody");
+  if (!tbody) return;
+  tbody.innerHTML = "";
+
+  let rows = [];
+  if (isSupabaseConfigured()) {
+    try {
+      const resp = await fetch(
+        SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/ergebnisse?select=*&order=erstellt_am.desc",
+        {
+          headers: {
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": "Bearer " + SUPABASE_ANON_KEY
           }
         }
-
-        loadedAdminRows = rows;
-        if (statusEl) {
-          statusEl.textContent = rows.length + " Ergebnis(se) geladen.";
-        }
-
-        if (rows.length === 0) {
-          const tr = document.createElement("tr");
-          tr.innerHTML = '<td colspan="5">Noch keine Ergebnisse vorhanden.</td>';
-          tbody.appendChild(tr);
-          return;
-        }
-
-        rows.forEach(function (r) {
-          const tr = document.createElement("tr");
-          const dt = r.erstellt_am ? new Date(r.erstellt_am).toLocaleString("de-DE") : "–";
-          const det = Array.isArray(r.details) ? r.details.join(" | ") : (r.details || "");
-          tr.innerHTML =
-            "<td>" + dt + "</td>" +
-            "<td><strong>" + (r.teilnehmer || "Anonym") + "</strong></td>" +
-            "<td>" + r.punkte + " / " + (r.max_punkte || 36) + "</td>" +
-            "<td>" + (r.note || "–") + "</td>" +
-            "<td style='font-size:0.85rem;'>" + det + "</td>";
-          tbody.appendChild(tr);
-        });
+      );
+      if (resp.ok) {
+        rows = await resp.json();
       }
+    } catch (e) {}
+  }
 
-      const unlockBtn = document.getElementById("adminUnlockBtn");
-      const pinInput = document.getElementById("adminPinInput");
-      if (unlockBtn && pinInput) {
-        const tryUnlock = function () {
-          const errEl = document.getElementById("adminPinError");
-          if (pinInput.value.trim() === ADMIN_PIN) {
-            if (errEl) errEl.textContent = "";
-            document.getElementById("adminLockBox").style.display = "none";
-            document.getElementById("adminContentBox").style.display = "block";
-            loadAdminSubmissions();
-          } else {
-            if (errEl) errEl.textContent = "Falsche PIN.";
-          }
-        };
-        unlockBtn.addEventListener("click", tryUnlock);
-        pinInput.addEventListener("keydown", function (ev) {
-          if (ev.key === "Enter") tryUnlock();
-        });
-      }
+  if (!rows || rows.length === 0) {
+    try {
+      const localRaw = localStorage.getItem(STORAGE_SUBMISSIONS_KEY);
+      rows = localRaw ? JSON.parse(localRaw) : [];
+    } catch (e) {
+      rows = [];
+    }
+  }
 
-      const refreshBtn = document.getElementById("adminRefreshBtn");
-      if (refreshBtn) refreshBtn.addEventListener("click", loadAdminSubmissions);
+  loadedAdminRows = rows;
+  if (statusEl) {
+    statusEl.textContent = rows.length + " Ergebnis(se) geladen.";
+  }
 
-      const backBtn = document.getElementById("adminBackBtn");
-      if (backBtn) backBtn.addEventListener("click", function () { setActiveTab("plan"); });
+  if (rows.length === 0) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = '<td colspan="5">Noch keine Ergebnisse vorhanden.</td>';
+    tbody.appendChild(tr);
+    return;
+  }
 
-      const exitBtn = document.getElementById("adminExitBtn");
-      if (exitBtn) {
-        exitBtn.addEventListener("click", function () {
-          document.getElementById("adminContentBox").style.display = "none";
-          document.getElementById("adminLockBox").style.display = "block";
-          if (pinInput) pinInput.value = "";
-          setActiveTab("plan");
-        });
-      }
+  rows.forEach(function (r) {
+    const tr = document.createElement("tr");
+    const dt = r.erstellt_am ? new Date(r.erstellt_am).toLocaleString("de-DE") : "–";
+    const det = Array.isArray(r.details) ? r.details.join(" | ") : (r.details || "");
+    tr.innerHTML =
+      "<td>" + dt + "</td>" +
+      "<td><strong>" + (r.teilnehmer || "Anonym") + "</strong></td>" +
+      "<td>" + r.punkte + " / " + (r.max_punkte || 36) + "</td>" +
+      "<td>" + (r.note || "–") + "</td>" +
+      "<td style='font-size:0.85rem;'>" + det + "</td>";
+    tbody.appendChild(tr);
+  });
+}
 
-      const csvBtn = document.getElementById("adminExportCsvBtn");
-      if (csvBtn) {
-        csvBtn.addEventListener("click", function () {
-          const lines = ["Zeitpunkt;Name;Punkte;Max;Note;Details"];
-          loadedAdminRows.forEach(function (r) {
-            const dt = r.erstellt_am ? new Date(r.erstellt_am).toLocaleString("de-DE") : "";
-            const det = Array.isArray(r.details) ? r.details.join(" | ") : (r.details || "");
-            lines.push([dt, r.teilnehmer || "Anonym", r.punkte, r.max_punkte || 36, r.note || "", det].join(";"));
-          });
-          const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = "mathe_kurs_ergebnisse.csv";
-          a.click();
-          URL.revokeObjectURL(url);
-        });
-      }
+// Beim Laden prüfen, ob dieses Gerät bereits dauerhaft angemeldet ist
+if (isAdminUnlockedOnThisDevice()) {
+  openAdminPanelDirectly();
+}
+
+const unlockBtn = document.getElementById("adminUnlockBtn");
+const pinInput = document.getElementById("adminPinInput");
+if (unlockBtn && pinInput) {
+  const tryUnlock = function () {
+    const errEl = document.getElementById("adminPinError");
+    if (pinInput.value.trim() === ADMIN_PIN) {
+      if (errEl) errEl.textContent = "";
+      lockAdminToThisDevice();
+      openAdminPanelDirectly();
+    } else {
+      if (errEl) errEl.textContent = "Falsche PIN.";
+    }
+  };
+  unlockBtn.addEventListener("click", tryUnlock);
+  pinInput.addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter") tryUnlock();
+  });
+}
+
+const refreshBtn = document.getElementById("adminRefreshBtn");
+if (refreshBtn) refreshBtn.addEventListener("click", loadAdminSubmissions);
+
+const backBtn = document.getElementById("adminBackBtn");
+if (backBtn) backBtn.addEventListener("click", function () { setActiveTab("plan"); });
+
+// Dauerhaft eingeloggt: "Admin verlassen" wechselt nur zurück zur Lernseite, sperrt das Gerät aber nicht wieder
+const exitBtn = document.getElementById("adminExitBtn");
+if (exitBtn) {
+  exitBtn.addEventListener("click", function () {
+    if (pinInput) pinInput.value = "";
+    setActiveTab("plan");
+  });
+}
+
+const csvBtn = document.getElementById("adminExportCsvBtn");
+if (csvBtn) {
+  csvBtn.addEventListener("click", function () {
+    const lines = ["Zeitpunkt;Name;Punkte;Max;Note;Details"];
+    loadedAdminRows.forEach(function (r) {
+      const dt = r.erstellt_am ? new Date(r.erstellt_am).toLocaleString("de-DE") : "";
+      const det = Array.isArray(r.details) ? r.details.join(" | ") : (r.details || "");
+      lines.push([dt, r.teilnehmer || "Anonym", r.punkte, r.max_punkte || 36, r.note || "", det].join(";"));
+    });
+    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "mathe_kurs_ergebnisse.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+}
     })();
   </script>
 </body>
