@@ -50,7 +50,7 @@
       word-break: normal;
     }
 
-    p, li, td, th, label, span {
+    p, li, td, th, label, span, summary {
       overflow-wrap: break-word;
     }
 
@@ -168,12 +168,6 @@
       border: 0;
       border-top: 2px solid var(--accent);
       margin: 0 0 18px;
-    }
-
-    .rule-thin {
-      border: 0;
-      border-top: 1px solid var(--border);
-      margin: 20px 0;
     }
 
     .meta-grid {
@@ -315,9 +309,47 @@
       background: var(--accent-soft);
     }
 
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .mode-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .notes-variant {
+      display: none;
+    }
+
+    .notes-variant.is-active {
+      display: block;
+    }
+
     .topic-block {
-      margin-bottom: 24px;
-      padding-bottom: 20px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -337,9 +369,18 @@
     }
 
     .topic-title {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 700;
       margin: 0 0 8px;
+    }
+
+    .compact-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .compact-list li {
+      margin-bottom: 5px;
     }
 
     .formula-box {
@@ -348,10 +389,10 @@
       border-top: 1px solid var(--border);
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 9px 13px;
       margin: 10px 0;
       font-weight: 600;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
     }
 
     .example-box {
@@ -361,6 +402,36 @@
       margin: 10px 0;
       border-radius: 2px;
       font-size: 0.95rem;
+    }
+
+    .exercise-box {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      padding: 11px 14px;
+      margin: 10px 0 0;
+      border-radius: 2px;
+      font-size: 0.94rem;
+    }
+
+    .exercise-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    details.sol-details {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 3px;
+      padding: 10px 14px;
+    }
+
+    details.sol-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--accent);
     }
 
     .table-wrap {
@@ -584,7 +655,6 @@
       font-weight: 600;
     }
 
-    .status-ok { color: var(--ok); }
     .status-warn { color: var(--warn); }
 
     @media (max-width: 600px) {
@@ -607,7 +677,7 @@
       body {
         background: #FFFFFF;
       }
-      .site-header, .exam-toolbar, .btn-row, .result-banner, .no-print {
+      .site-header, .exam-toolbar, .btn-row, .result-banner, .no-print, .mode-switch {
         display: none !important;
       }
       .sheet {
@@ -641,7 +711,7 @@
       </div>
       <nav class="nav-bar" aria-label="Bereiche">
         <button type="button" class="nav-btn is-active" data-tab-btn="plan">7-Tage-Lernplan</button>
-        <button type="button" class="nav-btn" data-tab-btn="notes">Lernzettel (0 Vorwissen)</button>
+        <button type="button" class="nav-btn" data-tab-btn="notes">Lernzettel</button>
         <button type="button" class="nav-btn" data-tab-btn="exam">Probe-Klassenarbeit</button>
         <button type="button" class="nav-btn" data-tab-btn="solutions">Musterlösungen</button>
       </nav>
@@ -686,125 +756,205 @@
       </div>
     </section>
 
-    <!-- TAB 2: LERNZETTEL -->
+    <!-- TAB 2: LERNZETTEL (2 VARIANTEN UMSCHALTBAR) -->
     <section class="tab-panel" data-tab-panel="notes">
       <div class="sheet">
-        <h2 class="sheet-title">Lernzettel ohne Vorwissen</h2>
-        <p class="sheet-lead">Alle 8 Themen der Klassenarbeit Schritt für Schritt erklärt – mit Merkregeln, Beispielen und einem Parabel-Rechner zum Ausprobieren.</p>
+        <h2 class="sheet-title">Lernzettel: Quadratische Funktionen &amp; Gleichungen</h2>
+        <p class="sheet-lead">Wähle zwischen der kompakten Textfassung und der ausführlichen Fassung mit Erklärungen und Übungsaufgaben.</p>
         <hr class="rule-accent" />
 
-        <div class="topic-block" id="topic-1">
-          <div class="topic-num">Thema 1 &amp; 2</div>
-          <h3 class="topic-title">Normalparabel &amp; Punktprobe</h3>
-          <p>Die einfachste quadratische Funktion heißt <strong>Normalparabel</strong>. Ihr tiefster Punkt (Scheitelpunkt) liegt genau im Ursprung <strong>S(0 | 0)</strong>.</p>
-          <div class="formula-box">Funktionsgleichung der Normalparabel: &nbsp; y = x²</div>
-          <p><strong>Wichtige Punkte zum Merken:</strong> x = 0 → y = 0 &nbsp;|&nbsp; x = ±1 → y = 1 &nbsp;|&nbsp; x = ±2 → y = 4 &nbsp;|&nbsp; x = ±3 → y = 9</p>
-          <p><strong>So geht die Punktprobe:</strong> Du setzt den x-Wert des Punktes P(x | y) in die Gleichung ein und rechnest y aus. Kommt exakt der angegebene y-Wert heraus, liegt der Punkt auf der Parabel.</p>
-          <div class="example-box">
-            <strong>Beispiel:</strong> Liegt P(-3 | 9) auf y = x²?<br />
-            Rechnung: y = (-3)² = (-3) · (-3) = 9. Da 9 = 9 stimmt, <strong>liegt P auf der Parabel</strong>.
+        <div class="mode-switch">
+          <button type="button" class="mode-btn is-active" id="modeCompactBtn">Nur Text (kompakt)</button>
+          <button type="button" class="mode-btn" id="modeExercisesBtn">Mit Erklärung &amp; Übungen</button>
+        </div>
+
+        <!-- VARIANTE 1: NUR TEXT -->
+        <div class="notes-variant is-active" id="notesCompact">
+          <div class="topic-block" id="topic-1">
+            <div class="topic-num">1</div>
+            <h3 class="topic-title">Normalparabel &amp; Punktprobe</h3>
+            <ul class="compact-list">
+              <li>Die Normalparabel hat die Gleichung <strong>y = x²</strong> und ihren Scheitelpunkt im Ursprung <strong>S(0 | 0)</strong>. Sie ist nach oben geöffnet und symmetrisch zur y-Achse.</li>
+              <li>Wichtige Wertepaare: x = 0 → y = 0, x = ±1 → y = 1, x = ±2 → y = 4, x = ±3 → y = 9.</li>
+              <li>Bei der <strong>Punktprobe</strong> setzt du die x-Koordinate eines Punktes P(x | y) in die Funktionsgleichung ein. Stimmt der berechnete y-Wert mit dem gegebenen y-Wert überein, liegt der Punkt auf dem Graphen.</li>
+            </ul>
+          </div>
+
+          <div class="topic-block" id="topic-2">
+            <div class="topic-num">2</div>
+            <h3 class="topic-title">Verschiebung in x- und y-Richtung</h3>
+            <ul class="compact-list">
+              <li>Bei y = x² + e wird die Parabel um e Einheiten in <strong>y-Richtung</strong> verschoben: nach oben für e &gt; 0, nach unten für e &lt; 0.</li>
+              <li>Bei y = (x − d)² wird die Parabel in <strong>x-Richtung</strong> verschoben – dabei gilt die umgekehrte Vorzeichenregel: nach rechts bei (x − d)² (d &gt; 0) und nach links bei (x + d)² (d &lt; 0).</li>
+            </ul>
+          </div>
+
+          <div class="topic-block" id="topic-3">
+            <div class="topic-num">3</div>
+            <h3 class="topic-title">Streckung und Stauchung</h3>
+            <ul class="compact-list">
+              <li>Bei y = a · x² bestimmt das Vorzeichen von a die Öffnung: a &gt; 0 bedeutet nach oben geöffnet, a &lt; 0 bedeutet nach unten geöffnet.</li>
+              <li>Der Betrag |a| bestimmt die Breite: Für |a| &gt; 1 ist die Parabel schmaler (gestaucht), für 0 &lt; |a| &lt; 1 ist sie breiter (gestreckt).</li>
+            </ul>
+          </div>
+
+          <div class="topic-block" id="topic-4">
+            <div class="topic-num">4</div>
+            <h3 class="topic-title">Scheitelpunktform &amp; Parameter</h3>
+            <ul class="compact-list">
+              <li>Die Scheitelpunktform lautet <strong>y = a · (x − d)² + e</strong>.</li>
+              <li>Der <strong>Scheitelpunkt</strong> lässt sich direkt als <strong>S(d | e)</strong> ablesen (Vorzeichen in der Klammer bei d umdrehen, Vorzeichen bei e übernehmen).</li>
+              <li>Umgekehrt gilt: Ist S(xₛ | yₛ) bekannt, lautet die Gleichung y = a · (x − xₛ)² + yₛ (bei einer verschobenen Normalparabel ist a = 1).</li>
+            </ul>
+          </div>
+
+          <div class="topic-block" id="topic-5">
+            <div class="topic-num">5</div>
+            <h3 class="topic-title">Nullstellen in der Scheitelpunktform</h3>
+            <ul class="compact-list">
+              <li>Nullstellen sind die Schnittpunkte mit der x-Achse; dort gilt <strong>y = 0</strong>.</li>
+              <li>Du setzt die Gleichung gleich 0, bringst e auf die andere Seite, teilst durch a, ziehst die Wurzel (± beachten) und löst nach x auf.</li>
+              <li>Ergibt sich nach dem Teilen durch a eine negative Zahl auf der anderen Seite, gibt es <strong>keine</strong> reellen Nullstellen, weil man aus einer negativen Zahl keine Wurzel ziehen kann.</li>
+            </ul>
+          </div>
+
+          <div class="topic-block" id="topic-6">
+            <div class="topic-num">6</div>
+            <h3 class="topic-title">Nullstellen in der Allgemeinen Form (p-q-Formel)</h3>
+            <ul class="compact-list">
+              <li>Liegt eine quadratische Gleichung in der Normalform <strong>x² + px + q = 0</strong> vor, bestimmst du p (Zahl vor x) und q (Zahl ohne x) jeweils inklusive Vorzeichen.</li>
+              <li>Mit der p-q-Formel berechnest du die Lösungen: <strong>x₁,₂ = −(p / 2) ± √((p / 2)² − q)</strong>.</li>
+              <li>Je nach Wert unter der Wurzel gibt es zwei, eine oder keine Lösung.</li>
+            </ul>
+          </div>
+
+          <div class="topic-block" id="topic-7">
+            <div class="topic-num">7</div>
+            <h3 class="topic-title">Sachaufgaben</h3>
+            <ul class="compact-list">
+              <li>Du benennst eine gesuchte Größe mit x und drückst andere Größen mithilfe von x aus (z. B. x + 3 oder x − 5).</li>
+              <li>Aus der Aufgabenstellung (häufig Flächeninhalt von Rechtecken oder Dreiecken) stellst du eine Gleichung auf, bringst sie auf die Form x² + px + q = 0 und löst sie.</li>
+              <li>Lösungen, die im Sachzusammenhang unmöglich sind (z. B. negative Längen), streichst du und formulierst einen Antwortsatz.</li>
+            </ul>
           </div>
         </div>
 
-        <div class="topic-block" id="topic-2">
-          <div class="topic-num">Thema 3, 4 &amp; 5</div>
-          <h3 class="topic-title">Verschiebung, Streckung &amp; Scheitelpunktform</h3>
-          <div class="formula-box">Allgemeine Scheitelpunktform: &nbsp; y = a · (x − d)² + e &nbsp;&nbsp;→&nbsp;&nbsp; Scheitelpunkt S(d | e)</div>
-          <div class="table-wrap">
-            <table class="clean-table">
-              <thead>
-                <tr>
-                  <th>Parameter</th>
-                  <th>Bedeutung</th>
-                  <th>Merkhilfe / Stolperfalle</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>a</strong> (Streckfaktor)</td>
-                  <td>
-                    a &gt; 0: nach oben geöffnet<br />
-                    a &lt; 0: nach unten geöffnet<br />
-                    |a| &gt; 1: schmaler (gestaucht)<br />
-                    0 &lt; |a| &lt; 1: breiter (gestreckt)
-                  </td>
-                  <td>Das Vorzeichen bestimmt nur oben/unten. Der Zahlenwert ohne Minus bestimmt schmal/breit.</td>
-                </tr>
-                <tr>
-                  <td><strong>d</strong> (x-Richtung)</td>
-                  <td>Verschiebung nach links oder rechts</td>
-                  <td><strong>Vorzeichen umdrehen!</strong><br />(x − 3)² → S hat x = +3 (rechts)<br />(x + 4)² → S hat x = −4 (links)</td>
-                </tr>
-                <tr>
-                  <td><strong>e</strong> (y-Richtung)</td>
-                  <td>Verschiebung nach oben oder unten</td>
-                  <td><strong>Vorzeichen bleibt gleich!</strong><br />+ 2 → 2 nach oben<br />− 5 → 5 nach unten</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="sim-box">
-            <strong>Interaktives Koordinatensystem:</strong> Verändere a, d und e und beobachte den Scheitelpunkt S(d | e).
-            <div class="sim-grid" style="margin-top: 10px;">
-              <div>
-                <div class="slider-row">
-                  <label for="simA"><span>Streckfaktor a</span><span id="valA">1</span></label>
-                  <input type="range" id="simA" min="-3" max="3" step="0.5" value="1" />
-                </div>
-                <div class="slider-row">
-                  <label for="simD"><span>x-Verschiebung d</span><span id="valD">0</span></label>
-                  <input type="range" id="simD" min="-4" max="4" step="0.5" value="0" />
-                </div>
-                <div class="slider-row">
-                  <label for="simE"><span>y-Verschiebung e</span><span id="valE">0</span></label>
-                  <input type="range" id="simE" min="-4" max="4" step="0.5" value="0" />
-                </div>
-                <div class="example-box" id="simReadout" style="margin-bottom:0;"></div>
-              </div>
-              <div class="canvas-frame">
-                <canvas id="parabolaCanvas" width="320" height="320"></canvas>
-              </div>
+        <!-- VARIANTE 2: MIT ERKLÄRUNG & ÜBUNGEN -->
+        <div class="notes-variant" id="notesExercises">
+          <div class="topic-block">
+            <div class="topic-num">1</div>
+            <h3 class="topic-title">Normalparabel &amp; Punktprobe</h3>
+            <p><strong>Erklärung:</strong> Die Normalparabel y = x² ist die Grundform aller quadratischen Funktionen. Ihr Scheitelpunkt liegt bei S(0 | 0). Da (−x)² = x², ist sie achsensymmetrisch zur y-Achse. Für die Punktprobe setzt du x ein und prüfst, ob das berechnete y zum Punkt passt.</p>
+            <div class="example-box"><strong>Beispiel:</strong> Liegt P(−2 | 4) auf y = x²? Einsetzen: y = (−2)² = 4. Da 4 = 4, liegt P auf der Normalparabel.</div>
+            <div class="exercise-box">
+              <span class="exercise-title">Übung 1</span>
+              1) Prüfe durch Einsetzen in y = x², ob A(3 | 9) und B(−1,5 | 2) auf der Normalparabel liegen.<br />
+              2) Ergänze die fehlende Koordinate auf der Normalparabel: C(2,5 | ?) und D(? | 36) (beide x-Werte).
             </div>
           </div>
-        </div>
 
-        <div class="topic-block" id="topic-3">
-          <div class="topic-num">Thema 6</div>
-          <h3 class="topic-title">Nullstellen in der Scheitelpunktform berechnen</h3>
-          <p>Nullstellen sind die Schnittpunkte mit der x-Achse. Dort gilt immer <strong>y = 0</strong>.</p>
-          <div class="formula-box">Rezept: 1) Gleichung = 0 setzen &nbsp;→&nbsp; 2) e rüberbringen &nbsp;→&nbsp; 3) durch a teilen &nbsp;→&nbsp; 4) Wurzel ziehen (±) &nbsp;→&nbsp; 5) nach x auflösen</div>
-          <div class="example-box">
-            <strong>Beispiel:</strong> 2 · (x − 3)² − 8 = 0 &nbsp;|&nbsp; + 8<br />
-            2 · (x − 3)² = 8 &nbsp;|&nbsp; : 2<br />
-            (x − 3)² = 4 &nbsp;|&nbsp; √<br />
-            x − 3 = ±2 &nbsp;|&nbsp; + 3 &nbsp;→&nbsp; <strong>x₁ = 5</strong> und <strong>x₂ = 1</strong><br />
-            <em>Achtung:</em> Steht vor dem Wurzelziehen eine negative Zahl (z. B. (x + 1)² = −4), gibt es <strong>keine Nullstellen</strong>.
+          <div class="topic-block">
+            <div class="topic-num">2</div>
+            <h3 class="topic-title">Verschiebung in x- und y-Richtung</h3>
+            <p><strong>Erklärung:</strong> Ein angehängtes +e oder −e verschiebt die Parabel hoch oder runter (y-Richtung). Steht in der Klammer (x − d)², verschiebt sich die Parabel nach rechts (d &gt; 0); steht dort (x + d)², verschiebt sie sich nach links (d &lt; 0).</p>
+            <div class="example-box"><strong>Beispiel:</strong> y = (x + 2)² − 3 ist um 2 Einheiten nach links und um 3 Einheiten nach unten verschoben.</div>
+            <div class="exercise-box">
+              <span class="exercise-title">Übung 2</span>
+              Beschreibe die Verschiebung gegenüber y = x²: 1) y = x² − 6 &nbsp;·&nbsp; 2) y = (x − 4)² + 1.
+            </div>
           </div>
-        </div>
 
-        <div class="topic-block" id="topic-4">
-          <div class="topic-num">Thema 7</div>
-          <h3 class="topic-title">Nullstellen in der Allgemeinen Form (p-q-Formel)</h3>
-          <p>Liegt die Gleichung in der Form <strong>x² + p·x + q = 0</strong> vor (wichtig: vor x² steht keine Zahl bzw. 1), nutzt du die p-q-Formel:</p>
-          <div class="formula-box">x₁,₂ = −(p / 2) ± √((p / 2)² − q)</div>
-          <div class="example-box">
-            <strong>Beispiel:</strong> x² + 6x − 16 = 0 &nbsp;→&nbsp; <strong>p = 6</strong>, <strong>q = −16</strong> (Vorzeichen mitnehmen!)<br />
-            x₁,₂ = −3 ± √(3² − (−16)) = −3 ± √(9 + 16) = −3 ± √25 = −3 ± 5<br />
-            <strong>x₁ = 2</strong> und <strong>x₂ = −8</strong>
+          <div class="topic-block">
+            <div class="topic-num">3</div>
+            <h3 class="topic-title">Streckung und Stauchung</h3>
+            <p><strong>Erklärung:</strong> Der Faktor a vor x² bzw. vor der Klammer steuert Öffnung und Breite. Ein Minuszeichen bedeutet „nach unten geöffnet“, ein Pluszeichen „nach oben geöffnet“. Ist |a| &gt; 1, wirkt die Parabel schmaler (gestaucht); ist 0 &lt; |a| &lt; 1, wirkt sie breiter (gestreckt).</p>
+            <div class="example-box"><strong>Beispiel:</strong> y = −0,5x² ist nach unten geöffnet und breiter (gestreckt) als die Normalparabel.</div>
+            <div class="exercise-box">
+              <span class="exercise-title">Übung 3</span>
+              Gib an, ob die Parabel nach oben oder unten geöffnet und breiter oder schmaler als die Normalparabel ist: 1) y = 3x² &nbsp;·&nbsp; 2) y = −0,2x².
+            </div>
           </div>
+
+          <div class="topic-block">
+            <div class="topic-num">4</div>
+            <h3 class="topic-title">Scheitelpunktform &amp; Parameter</h3>
+            <p><strong>Erklärung:</strong> In der Scheitelpunktform y = a · (x − d)² + e stecken alle Informationen auf einen Blick: a gibt Öffnung und Breite an, S(d | e) ist der Scheitelpunkt. Beim Ablesen von d drehst du das Vorzeichen in der Klammer um.</p>
+            <div class="formula-box">Scheitelpunktform: y = a · (x − d)² + e &nbsp;→&nbsp; S(d | e)</div>
+            <div class="exercise-box">
+              <span class="exercise-title">Übung 4</span>
+              1) Lies den Scheitelpunkt ab: y = −3(x + 1)² − 4.<br />
+              2) Stelle die Scheitelpunktform einer Parabel mit S(−2 | 6) und a = 0,5 auf.
+            </div>
+          </div>
+
+          <div class="topic-block">
+            <div class="topic-num">5</div>
+            <h3 class="topic-title">Nullstellen in der Scheitelpunktform</h3>
+            <p><strong>Erklärung:</strong> Für Nullstellen setzt du y = 0 und löst schrittweise nach x auf. Erst e rüberbringen, dann durch a teilen, dann Wurzel ziehen (±) und zuletzt nach x umstellen.</p>
+            <div class="example-box"><strong>Beispiel:</strong> (x − 1)² − 9 = 0 → (x − 1)² = 9 → x − 1 = ±3 → x₁ = 4, x₂ = −2.</div>
+            <div class="exercise-box">
+              <span class="exercise-title">Übung 5</span>
+              Berechne die Nullstellen: 1) (x + 3)² − 4 = 0 &nbsp;·&nbsp; 2) 2(x − 2)² + 6 = 0.
+            </div>
+          </div>
+
+          <div class="topic-block">
+            <div class="topic-num">6</div>
+            <h3 class="topic-title">Nullstellen in der Allgemeinen Form (p-q-Formel)</h3>
+            <p><strong>Erklärung:</strong> Wenn die Gleichung als x² + px + q = 0 dasteht, liest du p und q mit ihren Vorzeichen ab und setzt sie in die p-q-Formel ein.</p>
+            <div class="formula-box">p-q-Formel: x₁,₂ = −(p / 2) ± √((p / 2)² − q)</div>
+            <div class="exercise-box">
+              <span class="exercise-title">Übung 6</span>
+              Bestimme p und q und löse mit der p-q-Formel: 1) x² + 6x + 8 = 0 &nbsp;·&nbsp; 2) x² − 2x − 15 = 0.
+            </div>
+          </div>
+
+          <div class="topic-block">
+            <div class="topic-num">7</div>
+            <h3 class="topic-title">Sachaufgaben</h3>
+            <p><strong>Erklärung:</strong> Du übersetzt den Text in eine Gleichung mit x, formst auf „= 0“ um, löst die quadratische Gleichung und prüfst, welche Ergebnisse im Sachzusammenhang sinnvoll sind.</p>
+            <div class="exercise-box">
+              <span class="exercise-title">Übung 7</span>
+              In einem Rechteck ist die Länge um 3 cm größer als die Breite x. Der Flächeninhalt beträgt 28 cm². Stelle die Gleichung auf und berechne Breite und Länge.
+            </div>
+          </div>
+
+          <details class="sol-details">
+            <summary>Lösungen zu den Übungen 1–7 anzeigen</summary>
+            <ul class="compact-list" style="margin-top: 8px;">
+              <li><strong>Übung 1:</strong> (1) 3² = 9 → A liegt darauf; (−1,5)² = 2,25 ≠ 2 → B liegt nicht darauf. (2) C(2,5 | 6,25); D₁(6 | 36) und D₂(−6 | 36).</li>
+              <li><strong>Übung 2:</strong> (1) 6 Einheiten nach unten. (2) 4 Einheiten nach rechts und 1 Einheit nach oben.</li>
+              <li><strong>Übung 3:</strong> (1) Nach oben geöffnet, schmaler. (2) Nach unten geöffnet, breiter.</li>
+              <li><strong>Übung 4:</strong> (1) S(−1 | −4). (2) y = 0,5(x + 2)² + 6.</li>
+              <li><strong>Übung 5:</strong> (1) (x + 3)² = 4 → x + 3 = ±2 → x₁ = −1, x₂ = −5. (2) 2(x − 2)² = −6 → (x − 2)² = −3 → keine Nullstellen.</li>
+              <li><strong>Übung 6:</strong> (1) p = 6, q = 8 → x₁ = −2, x₂ = −4. (2) p = −2, q = −15 → x₁ = 5, x₂ = −3.</li>
+              <li><strong>Übung 7:</strong> x(x + 3) = 28 → x² + 3x − 28 = 0 → x₁ = 4, x₂ = −7 (entfällt). Breite: <strong>4 cm</strong>, Länge: <strong>7 cm</strong>.</li>
+            </ul>
+          </details>
         </div>
 
-        <div class="topic-block" id="topic-5">
-          <div class="topic-num">Thema 8</div>
-          <h3 class="topic-title">Sachaufgaben (Geometrie / Flächen)</h3>
-          <p>Bei Rechtecken oder Dreiecken benennst du eine unbekannte Seite mit <strong>x</strong> und drückst die zweite Seite mit x aus (z. B. x + 3 oder x − 5).</p>
-          <div class="example-box">
-            <strong>Schema:</strong><br />
-            1. Flächenformel aufstellen: z. B. Rechteck A = a · b → x · (x + 3) = 28<br />
-            2. Klammer ausmultiplizieren und auf „= 0“ bringen: x² + 3x − 28 = 0<br />
-            3. Mit p-q-Formel lösen: x₁ = 4, x₂ = −7<br />
-            4. Negative Lösung streichen (Längen sind positiv) und Antwortsatz schreiben.
+        <!-- INTERAKTIVES KOORDINATENSYSTEM (IN BEIDEN VARIANTEN NUTZBAR) -->
+        <div class="sim-box" style="margin-top: 22px;">
+          <strong>Interaktives Koordinatensystem:</strong> Verändere a, d und e und beobachte den Scheitelpunkt S(d | e).
+          <div class="sim-grid" style="margin-top: 10px;">
+            <div>
+              <div class="slider-row">
+                <label for="simA"><span>Streckfaktor a</span><span id="valA">1</span></label>
+                <input type="range" id="simA" min="-3" max="3" step="0.5" value="1" />
+              </div>
+              <div class="slider-row">
+                <label for="simD"><span>x-Verschiebung d</span><span id="valD">0</span></label>
+                <input type="range" id="simD" min="-4" max="4" step="0.5" value="0" />
+              </div>
+              <div class="slider-row">
+                <label for="simE"><span>y-Verschiebung e</span><span id="valE">0</span></label>
+                <input type="range" id="simE" min="-4" max="4" step="0.5" value="0" />
+              </div>
+              <div class="example-box" id="simReadout" style="margin-bottom:0;"></div>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="parabolaCanvas" width="320" height="320"></canvas>
+            </div>
           </div>
         </div>
       </div>
@@ -843,7 +993,6 @@
           </div>
         </div>
 
-        <!-- Aufgabe 1 -->
         <div class="task-card">
           <div class="task-header">
             <h3 class="task-title">Aufgabe 1: Normalparabel &amp; Punktprobe</h3>
@@ -892,7 +1041,6 @@
           </div>
         </div>
 
-        <!-- Aufgabe 2 -->
         <div class="task-card">
           <div class="task-header">
             <h3 class="task-title">Aufgabe 2: Parameter &amp; Scheitelpunkte ablesen</h3>
@@ -950,7 +1098,6 @@
           </div>
         </div>
 
-        <!-- Aufgabe 3 -->
         <div class="task-card">
           <div class="task-header">
             <h3 class="task-title">Aufgabe 3: Scheitelpunktform aufstellen &amp; Punktprobe</h3>
@@ -986,7 +1133,6 @@
           </div>
         </div>
 
-        <!-- Aufgabe 4 -->
         <div class="task-card">
           <div class="task-header">
             <h3 class="task-title">Aufgabe 4: Nullstellen in der Scheitelpunktform</h3>
@@ -1025,7 +1171,6 @@
           </div>
         </div>
 
-        <!-- Aufgabe 5 -->
         <div class="task-card">
           <div class="task-header">
             <h3 class="task-title">Aufgabe 5: Nullstellen mit der p-q-Formel</h3>
@@ -1053,7 +1198,6 @@
           </div>
         </div>
 
-        <!-- Aufgabe 6 -->
         <div class="task-card">
           <div class="task-header">
             <h3 class="task-title">Aufgabe 6: Sachaufgabe (Rechteckiges Blumenbeet)</h3>
@@ -1194,7 +1338,7 @@
           <div class="btn-row" style="margin-bottom: 14px;">
             <button type="button" class="btn btn-primary" id="adminRefreshBtn">Aktualisieren</button>
             <button type="button" class="btn" id="adminExportCsvBtn">Als CSV exportieren</button>
-            <button type="button" class="btn" id="adminExitBtn">Admin verlassen</button>
+            <button type="button" class="btn" id="adminExitBtn">Zur Lernseite</button>
           </div>
           <div class="status-msg" id="adminLoadStatus" style="margin-bottom: 10px;"></div>
           <div class="table-wrap">
@@ -1222,12 +1366,12 @@
       const SUPABASE_URL = "https://lzjxyjylelkbnofjfmxr.supabase.co";
       const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx6anh5anlsZWxrYm5vZmpmbXhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMTMxOTAsImV4cCI6MjExMTY4OTE5MH0.vFmP8bRky79wBe7udNOka8XTFhGryVyJvgmuCB9MezQ";
       const ADMIN_PIN = "torbentrouw";
-      const STORAGE_ADMIN_LOCKED_KEY = "mathe_admin_locked_device";
-      const STORAGE_ADMIN_OWNER_KEY = "mathe_admin_owner_device";
 
       const STORAGE_DAYS_KEY = "mathe_lernplan_2026_days";
       const STORAGE_EXAM_KEY = "mathe_probe_2026_inputs";
       const STORAGE_SUBMISSIONS_KEY = "mathe_probe_2026_submissions";
+      const STORAGE_ADMIN_LOCKED_KEY = "mathe_admin_locked_device";
+      const STORAGE_ADMIN_OWNER_KEY = "mathe_admin_owner_device";
 
       // 1. Datum setzen
       const dateEl = document.getElementById("todayDate");
@@ -1262,7 +1406,7 @@
         });
         if (tabName === "admin") {
           const pinInput = document.getElementById("adminPinInput");
-          if (pinInput) {
+          if (pinInput && !isAdminUnlockedOnThisDevice()) {
             setTimeout(function () { pinInput.focus(); }, 50);
           }
         }
@@ -1279,13 +1423,30 @@
 
       setActiveTab(isAdminRoute() ? "admin" : "plan");
 
+      // Lernzettel-Variante umschalten (Nur Text vs. Erklärung & Übungen)
+      const modeCompactBtn = document.getElementById("modeCompactBtn");
+      const modeExercisesBtn = document.getElementById("modeExercisesBtn");
+      const notesCompact = document.getElementById("notesCompact");
+      const notesExercises = document.getElementById("notesExercises");
+
+      function setNotesMode(mode) {
+        const isCompact = mode === "compact";
+        if (modeCompactBtn) modeCompactBtn.classList.toggle("is-active", isCompact);
+        if (modeExercisesBtn) modeExercisesBtn.classList.toggle("is-active", !isCompact);
+        if (notesCompact) notesCompact.classList.toggle("is-active", isCompact);
+        if (notesExercises) notesExercises.classList.toggle("is-active", !isCompact);
+      }
+
+      if (modeCompactBtn) modeCompactBtn.addEventListener("click", function () { setNotesMode("compact"); });
+      if (modeExercisesBtn) modeExercisesBtn.addEventListener("click", function () { setNotesMode("exercises"); });
+
       // 3. 7-Tage-Lernplan
       const planDays = [
         {
           date: "Tag 1 · Di, 01.12.2026",
           title: "Normalparabel & Punktprobe sicher beherrschen",
           tasks: [
-            "Lernzettel Thema 1 & 2 (y = x² und Punktprobe) durchlesen",
+            "Lernzettel Thema 1 (Normalparabel & Punktprobe) durchlesen",
             "Quadratzahlen bis 15² wiederholen",
             "Übung im Buch: S. 64 Nr. 1 und 2"
           ],
@@ -1309,17 +1470,17 @@
             "Scheitelpunkt S(d | e) aus Gleichungen ablesen und umgekehrt aufstellen",
             "Übung im Buch: S. 64 Nr. 4 und 5"
           ],
-          gotoTopic: "topic-2"
+          gotoTopic: "topic-3"
         },
         {
           date: "Tag 4 · Fr, 04.12.2026",
           title: "Nullstellen in der Scheitelpunktform berechnen",
           tasks: [
-            "5-Schritte-Rezept zum Auflösen nach x lernen (± beim Wurzelziehen nicht vergessen)",
+            "Schritte zum Auflösen nach x lernen (± beim Wurzelziehen nicht vergessen)",
             "Sonderfall „keine Nullstellen“ erkennen",
             "Übung im Buch: S. 64 Nr. 6"
           ],
-          gotoTopic: "topic-3"
+          gotoTopic: "topic-5"
         },
         {
           date: "Tag 5 · Sa, 05.12.2026",
@@ -1329,7 +1490,7 @@
             "p-q-Formel sicher anwenden",
             "Übung im Buch: S. 64 Nr. 7"
           ],
-          gotoTopic: "topic-4"
+          gotoTopic: "topic-6"
         },
         {
           date: "Tag 6 · So, 06.12.2026",
@@ -1338,7 +1499,7 @@
             "Flächenaufgaben (Rechteck/Dreieck) in eine quadratische Gleichung übersetzen",
             "Übung im Buch: S. 58 Nr. 1, 2 sowie S. 64 Nr. 14"
           ],
-          gotoTopic: "topic-5"
+          gotoTopic: "topic-7"
         },
         {
           date: "Tag 7 · Mo, 07.12.2026",
@@ -1446,7 +1607,7 @@
 
       renderPlan();
 
-      // 4. Interaktiver Parabel-Plotter im Lernzettel
+      // 4. Interaktiver Parabel-Plotter
       const simA = document.getElementById("simA");
       const simD = document.getElementById("simD");
       const simE = document.getElementById("simE");
@@ -1600,7 +1761,7 @@
         });
       }
 
-      // 6. Eingaben automatisch lokal zwischenspeichern & auswerten
+      // 6. Eingaben automatisch zwischenspeichern & auswerten
       const examFieldIds = [
         "studentName", "q1_a", "q1_b", "q1_cy", "q1_dx1", "q1_dx2",
         "q2_open", "q2_shape", "q2_sx", "q2_sy", "q2_s1", "q2_s2", "q2_s3",
@@ -1673,7 +1834,6 @@
         let total = 0;
         const details = [];
 
-        // Aufgabe 1 (6 P.)
         let p1 = 0;
         if (document.getElementById("q1_a").value === "ja") p1 += 1.5;
         if (document.getElementById("q1_b").value === "nein") p1 += 1.5;
@@ -1682,7 +1842,6 @@
         total += p1;
         details.push("Aufgabe 1: " + p1 + " / 6 P.");
 
-        // Aufgabe 2 (7 P.)
         let p2 = 0;
         if (document.getElementById("q2_open").value === "unten") p2 += 1;
         if (document.getElementById("q2_shape").value === "gestreckt") p2 += 1;
@@ -1693,7 +1852,6 @@
         total += p2;
         details.push("Aufgabe 2: " + p2 + " / 7 P.");
 
-        // Aufgabe 3 (6 P.)
         let p3 = 0;
         const eq1 = normText(document.getElementById("q3_eq1").value).replace(/^y=/, "");
         const eq2 = normText(document.getElementById("q3_eq2").value).replace(/^y=/, "");
@@ -1703,7 +1861,6 @@
         total += p3;
         details.push("Aufgabe 3: " + p3 + " / 6 P.");
 
-        // Aufgabe 4 (6 P.)
         let p4 = 0;
         if (checkPair(document.getElementById("q4_ax1").value, document.getElementById("q4_ax2").value, 2, -6)) p4 += 2;
         if (checkPair(document.getElementById("q4_bx1").value, document.getElementById("q4_bx2").value, 5, 1)) p4 += 2;
@@ -1711,7 +1868,6 @@
         total += p4;
         details.push("Aufgabe 4: " + p4 + " / 6 P.");
 
-        // Aufgabe 5 (6 P.)
         let p5 = 0;
         if (approxEq(parseNum(document.getElementById("q5_ap").value), 10) && approxEq(parseNum(document.getElementById("q5_aq").value), 21)) p5 += 1;
         if (checkPair(document.getElementById("q5_ax1").value, document.getElementById("q5_ax2").value, -3, -7)) p5 += 2;
@@ -1720,7 +1876,6 @@
         total += p5;
         details.push("Aufgabe 5: " + p5 + " / 6 P.");
 
-        // Aufgabe 6 (5 P.)
         let p6 = 0;
         const eq6 = normText(document.getElementById("q6_eq").value);
         if (eq6 === "x^2+3x-28=0" || eq6 === "0=x^2+3x-28") p6 += 2;
@@ -1739,15 +1894,6 @@
         };
       }
 
-      function isSupabaseConfigured() {
-        return (
-          SUPABASE_URL &&
-          SUPABASE_ANON_KEY &&
-          SUPABASE_URL.indexOf("DEIN-PROJEKT") === -1 &&
-          SUPABASE_ANON_KEY.indexOf("DEIN_ANON") === -1
-        );
-      }
-
       function saveSubmissionLocal(entry) {
         try {
           const raw = localStorage.getItem(STORAGE_SUBMISSIONS_KEY);
@@ -1759,7 +1905,6 @@
 
       async function saveSubmissionAuto(entry) {
         saveSubmissionLocal(entry);
-        if (!isSupabaseConfigured()) return;
         try {
           await fetch(SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/ergebnisse", {
             method: "POST",
@@ -1831,166 +1976,162 @@
         });
       }
 
-      // 7. Admin-Ansicht (/admin)
-let loadedAdminRows = [];
+      // 7. Admin-Ansicht (/admin) mit PIN "torbentrouw" & Geräte-Dauerlogin
+      let loadedAdminRows = [];
 
-function getDeviceToken() {
-  try {
-    let token = localStorage.getItem(STORAGE_ADMIN_OWNER_KEY);
-    if (!token) {
-      token = "dev_" + Math.random().toString(36).slice(2) + "_" + Date.now().toString(36);
-      localStorage.setItem(STORAGE_ADMIN_OWNER_KEY, token);
-    }
-    return token;
-  } catch (e) {
-    return "fallback_device";
-  }
-}
+      function getDeviceToken() {
+        try {
+          let token = localStorage.getItem(STORAGE_ADMIN_OWNER_KEY);
+          if (!token) {
+            token = "dev_" + Math.random().toString(36).slice(2) + "_" + Date.now().toString(36);
+            localStorage.setItem(STORAGE_ADMIN_OWNER_KEY, token);
+          }
+          return token;
+        } catch (e) {
+          return "fallback_device";
+        }
+      }
 
-function isAdminUnlockedOnThisDevice() {
-  try {
-    const raw = localStorage.getItem(STORAGE_ADMIN_LOCKED_KEY);
-    if (!raw) return false;
-    const parsed = JSON.parse(raw);
-    return parsed && parsed.locked === true && parsed.owner === getDeviceToken();
-  } catch (e) {
-    return false;
-  }
-}
+      function isAdminUnlockedOnThisDevice() {
+        try {
+          const raw = localStorage.getItem(STORAGE_ADMIN_LOCKED_KEY);
+          if (!raw) return false;
+          const parsed = JSON.parse(raw);
+          return parsed && parsed.locked === true && parsed.owner === getDeviceToken();
+        } catch (e) {
+          return false;
+        }
+      }
 
-function lockAdminToThisDevice() {
-  try {
-    localStorage.setItem(
-      STORAGE_ADMIN_LOCKED_KEY,
-      JSON.stringify({ locked: true, owner: getDeviceToken(), at: new Date().toISOString() })
-    );
-  } catch (e) {}
-}
+      function lockAdminToThisDevice() {
+        try {
+          localStorage.setItem(
+            STORAGE_ADMIN_LOCKED_KEY,
+            JSON.stringify({ locked: true, owner: getDeviceToken(), at: new Date().toISOString() })
+          );
+        } catch (e) {}
+      }
 
-function openAdminPanelDirectly() {
-  const lockBox = document.getElementById("adminLockBox");
-  const contentBox = document.getElementById("adminContentBox");
-  if (lockBox) lockBox.style.display = "none";
-  if (contentBox) contentBox.style.display = "block";
-  loadAdminSubmissions();
-}
+      function openAdminPanelDirectly() {
+        const lockBox = document.getElementById("adminLockBox");
+        const contentBox = document.getElementById("adminContentBox");
+        if (lockBox) lockBox.style.display = "none";
+        if (contentBox) contentBox.style.display = "block";
+        loadAdminSubmissions();
+      }
 
-async function loadAdminSubmissions() {
-  const statusEl = document.getElementById("adminLoadStatus");
-  const tbody = document.getElementById("adminTableBody");
-  if (!tbody) return;
-  tbody.innerHTML = "";
+      async function loadAdminSubmissions() {
+        const statusEl = document.getElementById("adminLoadStatus");
+        const tbody = document.getElementById("adminTableBody");
+        if (!tbody) return;
+        tbody.innerHTML = "";
 
-  let rows = [];
-  if (isSupabaseConfigured()) {
-    try {
-      const resp = await fetch(
-        SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/ergebnisse?select=*&order=erstellt_am.desc",
-        {
-          headers: {
-            "apikey": SUPABASE_ANON_KEY,
-            "Authorization": "Bearer " + SUPABASE_ANON_KEY
+        let rows = [];
+        try {
+          const resp = await fetch(
+            SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/ergebnisse?select=*&order=erstellt_am.desc",
+            {
+              headers: {
+                "apikey": SUPABASE_ANON_KEY,
+                "Authorization": "Bearer " + SUPABASE_ANON_KEY
+              }
+            }
+          );
+          if (resp.ok) {
+            rows = await resp.json();
+          }
+        } catch (e) {}
+
+        if (!rows || rows.length === 0) {
+          try {
+            const localRaw = localStorage.getItem(STORAGE_SUBMISSIONS_KEY);
+            rows = localRaw ? JSON.parse(localRaw) : [];
+          } catch (e) {
+            rows = [];
           }
         }
-      );
-      if (resp.ok) {
-        rows = await resp.json();
+
+        loadedAdminRows = rows;
+        if (statusEl) {
+          statusEl.textContent = rows.length + " Ergebnis(se) geladen.";
+        }
+
+        if (rows.length === 0) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = '<td colspan="5">Noch keine Ergebnisse vorhanden.</td>';
+          tbody.appendChild(tr);
+          return;
+        }
+
+        rows.forEach(function (r) {
+          const tr = document.createElement("tr");
+          const dt = r.erstellt_am ? new Date(r.erstellt_am).toLocaleString("de-DE") : "–";
+          const det = Array.isArray(r.details) ? r.details.join(" | ") : (r.details || "");
+          tr.innerHTML =
+            "<td>" + dt + "</td>" +
+            "<td><strong>" + (r.teilnehmer || "Anonym") + "</strong></td>" +
+            "<td>" + r.punkte + " / " + (r.max_punkte || 36) + "</td>" +
+            "<td>" + (r.note || "–") + "</td>" +
+            "<td style='font-size:0.85rem;'>" + det + "</td>";
+          tbody.appendChild(tr);
+        });
       }
-    } catch (e) {}
-  }
 
-  if (!rows || rows.length === 0) {
-    try {
-      const localRaw = localStorage.getItem(STORAGE_SUBMISSIONS_KEY);
-      rows = localRaw ? JSON.parse(localRaw) : [];
-    } catch (e) {
-      rows = [];
-    }
-  }
+      if (isAdminUnlockedOnThisDevice()) {
+        openAdminPanelDirectly();
+      }
 
-  loadedAdminRows = rows;
-  if (statusEl) {
-    statusEl.textContent = rows.length + " Ergebnis(se) geladen.";
-  }
+      const unlockBtn = document.getElementById("adminUnlockBtn");
+      const pinInput = document.getElementById("adminPinInput");
+      if (unlockBtn && pinInput) {
+        const tryUnlock = function () {
+          const errEl = document.getElementById("adminPinError");
+          if (pinInput.value.trim() === ADMIN_PIN) {
+            if (errEl) errEl.textContent = "";
+            lockAdminToThisDevice();
+            openAdminPanelDirectly();
+          } else {
+            if (errEl) errEl.textContent = "Falsche PIN.";
+          }
+        };
+        unlockBtn.addEventListener("click", tryUnlock);
+        pinInput.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") tryUnlock();
+        });
+      }
 
-  if (rows.length === 0) {
-    const tr = document.createElement("tr");
-    tr.innerHTML = '<td colspan="5">Noch keine Ergebnisse vorhanden.</td>';
-    tbody.appendChild(tr);
-    return;
-  }
+      const refreshBtn = document.getElementById("adminRefreshBtn");
+      if (refreshBtn) refreshBtn.addEventListener("click", loadAdminSubmissions);
 
-  rows.forEach(function (r) {
-    const tr = document.createElement("tr");
-    const dt = r.erstellt_am ? new Date(r.erstellt_am).toLocaleString("de-DE") : "–";
-    const det = Array.isArray(r.details) ? r.details.join(" | ") : (r.details || "");
-    tr.innerHTML =
-      "<td>" + dt + "</td>" +
-      "<td><strong>" + (r.teilnehmer || "Anonym") + "</strong></td>" +
-      "<td>" + r.punkte + " / " + (r.max_punkte || 36) + "</td>" +
-      "<td>" + (r.note || "–") + "</td>" +
-      "<td style='font-size:0.85rem;'>" + det + "</td>";
-    tbody.appendChild(tr);
-  });
-}
+      const backBtn = document.getElementById("adminBackBtn");
+      if (backBtn) backBtn.addEventListener("click", function () { setActiveTab("plan"); });
 
-// Beim Laden prüfen, ob dieses Gerät bereits dauerhaft angemeldet ist
-if (isAdminUnlockedOnThisDevice()) {
-  openAdminPanelDirectly();
-}
+      const exitBtn = document.getElementById("adminExitBtn");
+      if (exitBtn) {
+        exitBtn.addEventListener("click", function () {
+          if (pinInput) pinInput.value = "";
+          setActiveTab("plan");
+        });
+      }
 
-const unlockBtn = document.getElementById("adminUnlockBtn");
-const pinInput = document.getElementById("adminPinInput");
-if (unlockBtn && pinInput) {
-  const tryUnlock = function () {
-    const errEl = document.getElementById("adminPinError");
-    if (pinInput.value.trim() === ADMIN_PIN) {
-      if (errEl) errEl.textContent = "";
-      lockAdminToThisDevice();
-      openAdminPanelDirectly();
-    } else {
-      if (errEl) errEl.textContent = "Falsche PIN.";
-    }
-  };
-  unlockBtn.addEventListener("click", tryUnlock);
-  pinInput.addEventListener("keydown", function (ev) {
-    if (ev.key === "Enter") tryUnlock();
-  });
-}
-
-const refreshBtn = document.getElementById("adminRefreshBtn");
-if (refreshBtn) refreshBtn.addEventListener("click", loadAdminSubmissions);
-
-const backBtn = document.getElementById("adminBackBtn");
-if (backBtn) backBtn.addEventListener("click", function () { setActiveTab("plan"); });
-
-// Dauerhaft eingeloggt: "Admin verlassen" wechselt nur zurück zur Lernseite, sperrt das Gerät aber nicht wieder
-const exitBtn = document.getElementById("adminExitBtn");
-if (exitBtn) {
-  exitBtn.addEventListener("click", function () {
-    if (pinInput) pinInput.value = "";
-    setActiveTab("plan");
-  });
-}
-
-const csvBtn = document.getElementById("adminExportCsvBtn");
-if (csvBtn) {
-  csvBtn.addEventListener("click", function () {
-    const lines = ["Zeitpunkt;Name;Punkte;Max;Note;Details"];
-    loadedAdminRows.forEach(function (r) {
-      const dt = r.erstellt_am ? new Date(r.erstellt_am).toLocaleString("de-DE") : "";
-      const det = Array.isArray(r.details) ? r.details.join(" | ") : (r.details || "");
-      lines.push([dt, r.teilnehmer || "Anonym", r.punkte, r.max_punkte || 36, r.note || "", det].join(";"));
-    });
-    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "mathe_kurs_ergebnisse.csv";
-    a.click();
-    URL.revokeObjectURL(url);
-  });
-}
+      const csvBtn = document.getElementById("adminExportCsvBtn");
+      if (csvBtn) {
+        csvBtn.addEventListener("click", function () {
+          const lines = ["Zeitpunkt;Name;Punkte;Max;Note;Details"];
+          loadedAdminRows.forEach(function (r) {
+            const dt = r.erstellt_am ? new Date(r.erstellt_am).toLocaleString("de-DE") : "";
+            const det = Array.isArray(r.details) ? r.details.join(" | ") : (r.details || "");
+            lines.push([dt, r.teilnehmer || "Anonym", r.punkte, r.max_punkte || 36, r.note || "", det].join(";"));
+          });
+          const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "mathe_kurs_ergebnisse.csv";
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+      }
     })();
   </script>
 </body>
